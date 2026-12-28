@@ -1,13 +1,21 @@
 // Lõi chiến đấu: không đụng tới giao diện nên chạy thử tự động được.
 const HP0=62,GROW=1.115;
-const lvMul=lv=>1+.08*(lv-1),starMul=s=>1+.18*s;
+const lvMul=lv=>1+.08*(lv-1)+.0002*(lv-1)**2,starMul=s=>1+.18*s;
+// Ải vô hạn: 30 ải đầu địch mạnh theo cấp số nhân, sau đó bám theo đà lên cấp của người chơi để không bị tắc
+const refLv=n=>1+2.2*n;
+function foeMul(n,g=GROW){const k=Math.min(n,29);return Math.pow(g,k)*(n>29?lvMul(refLv(n))/lvMul(refLv(29))*deepMul(n):1)}
+const deepMul=n=>n>29?1+.25*Math.log(1+(n-29)/20):1;
+const mapOf=n=>(n/PER|0)%MAPS.length;
+function bossOf(n){if(n<MAPS.length*PER)return MAPS[mapOf(n)].boss[(n%PER)/2|0];const L=HEROES.filter(h=>h.q>0);return L[rng(n*17+3)()*L.length|0].id}
+// Bậc ngoại hình khi chưa có đồ: theo phẩm chất và cấp
+const tierBase=(h,lv)=>h.q!=null?Math.min(3,h.q+(lv>=100)+(lv>=300)):lv>=400?4:lv>=150?3:lv>=60?2:lv>=20?1:0;
 function baseStats(id,lv,star=0,gear={}){const h=H[id]||SD[id],w=WP[h.wp],m=(h.q!=null?QUAL[h.q].m:h.m)*lvMul(lv)*starMul(star),G=k=>1+(gear[k]||0);
- return{atk:w.atk*m*G('atk'),hp:w.hp*m*G('hp'),spd:w.spd*(1+.04*(h.q||0))*G('spd'),rg:w.rg*G('rg'),arm:w.arm}}
+ return{atk:w.atk*m*G('atk'),hp:w.hp*m*G('hp'),spd:w.spd*(1+.04*(h.q||0))*G('spd'),rg:w.rg*G('rg'),arm:w.arm+(gear.arm||0)}}
 function genWaves(n){const ch=Math.min(4,n/PER|0),i=n%PER,r=rng(n*131+7),W=6+ch+(i>2?1:0),out=[];
  const pool=['bo'];if(n>0)pool.push('khien');if(n>1)pool.push('ky');if(n>3)pool.push('cung');if(n>5)pool.push('phu');
  for(let w=0;w<W;w++){const q=[],c=8+w*1.6+ch*1.5|0,a=w==0?'bo':pool[r()*pool.length|0],b=pool[r()*pool.length|0],gap=Math.max(.42,1-.05*w-.03*ch);
   for(let k=0;k<c;k++)q.push({k:k%3==2?b:a,g:gap});
-  if(w==W-1){q.push({k:'tuong',g:1.5,hero:MAPS[ch].boss[i/2|0]})}else if(w==(W>>1)&&n>7)q.push({k:'tuong',g:1.5,hero:MAPS[ch].boss[0],mini:1});
+  if(w==W-1){q.push({k:'tuong',g:1.5,hero:bossOf(n)})}else if(w==(W>>1)&&n>7)q.push({k:'tuong',g:1.5,hero:n<30?MAPS[ch].boss[0]:bossOf(n+5000),mini:1});
   out.push(q)}return out}
 class Battle{
  // o: mode camp|beast|siege|demo, map, n (ải), slv (cấp lính), cap (quân lệnh)
@@ -15,13 +23,13 @@ class Battle{
   for(let i=1;i<m.p.length;i++){const l=Math.abs(m.p[i][0]-m.p[i-1][0])+Math.abs(m.p[i][1]-m.p[i-1][1]);this.seg.push([L,l,m.p[i-1],m.p[i]]);L+=l}this.len=L;
   this.T=0;this.tw=[];this.wk=[];this.pj=[];this.fire=[];this.fx=[];this.life=20;this.luong=o.luong??340;this.wave=0;this.q=[];this.qt=0;this.next=Infinity;this.killed=0;this.over=null;this.drum=0;this.ev=[];this.rnd=rng((Math.random()*1e9)|0);this.combos=[];
   this.waves=this.mode=='camp'?genWaves(this.n):this.mode=='demo'?genWaves(2):[];this.total=this.waves.reduce((a,w)=>a+w.length,0);
-  this.hp0=HP0*Math.pow(GROW,this.n);this.dm=0;
+  this.hp0=HP0*foeMul(this.n);this.dm=0;
   if(this.mode=='beast'){this.time=100;this.total=1}
   if(this.mode=='siege'){this.time=150;this.gmax=this.gate=o.gate;this.total=0}}
  pos(d){for(const[a,l,p,q]of this.seg)if(d<=a+l){const t=(d-a)/l;return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]}return[...this.p.at(-1)]}
  free(x,y){return x>=0&&y>=0&&x<GW&&y<GH&&!this.info.path.has(x+','+y)&&!this.info.block.has(x+','+y)&&!this.tw.some(t=>t.x==x&&t.y==y)}
  cost(id){const h=H[id];return h?QUAL[h.q].cost:SD[id].cost}
- mkUnit(id,lv,star,gear,team){const h=H[id]||SD[id],s=baseStats(id,lv,star,gear);return{id,h,n:h.n,look:h.look,wp:h.wp,q:h.q??-1,lv,...s,max:s.hp,team,g:1,cd:Math.random()*.5,rage:0,cm:1,buff:0,stun:0,slow:0,ko:0,sw:0,x:0,y:0,face:1,sk:h.sk,hero:h.q!=null}}
+ mkUnit(id,lv,star,gear,team){const h=H[id]||SD[id],s=baseStats(id,lv,star,gear);return{id,h,n:h.n,look:h.look,wp:h.wp,q:h.q??-1,wt:gear.wt??tierBase(h,lv),at:gear.at??tierBase(h,lv),lv,...s,max:s.hp,team,g:1,cd:Math.random()*.5,rage:0,cm:1,buff:0,stun:0,slow:0,ko:0,sw:0,x:0,y:0,face:1,sk:h.sk,hero:h.q!=null}}
  place(id,x,y,lv,star,gear,team=0){if(!this.free(x,y))return null;if(!team){const c=this.cost(id);if(this.luong<c||this.tw.length>=this.cap)return null;if(H[id]&&this.tw.some(t=>t.id==id))return null;this.luong-=c}
   const u=this.mkUnit(id,lv,star,gear,team);u.x=x;u.y=y;u.spent=this.cost(id);this.tw.push(u);this.combo();this.ev.push('place');return u}
  combo(){const L=this.mode=='siege'?this.wk:this.tw,ids=new Set(L.map(t=>t.id));const old=this.combos;this.combos=COMBO.filter(c=>c.m.every(i=>ids.has(i)));for(const t of L){let b=0;for(const c of this.combos)if(c.m.includes(t.id))b+=c.b;t.cm=1+b}
@@ -35,8 +43,8 @@ class Battle{
  call(){if(this.next==Infinity)return this.start();if(this.wave<this.waves.length&&!this.q.length&&this.next>0){this.luong+=Math.round(this.next*2);this.next=0}}
  spawn(e){const t=ET[e.k],wv=this.wave-1,hp=this.hp0*t.hp*(1+.17*wv)*(e.mini?.5:1),ch=this.map,h=e.hero&&H[e.hero],o=(this.rnd()-.5)*.44;
   const army=MAPS[ch].army,look=h?h.look:{hair:'short',hc:'#2a1c18',hat:e.k=='phu'?'scholar':e.k=='cung'?'band':ch==0?'turban':'helm',ac:army,robe:shade(army,-.25),trim:shade(army,.45),beard:e.k=='khien'?'bushy':undefined};if(!h)for(const k of['robe','trim'])look[k]=hexOf(look[k]);
-  const w={kind:e.k,id:h?h.id:'e_'+e.k+ch,look,wp:h?h.wp:t.wp,n:h?h.n:t.n,hero:!!h,q:h?h.q:-1,sk:h&&!e.mini?h.sk:null,h,s:t.s*(e.mini?.85:1),boss:t.boss,horse:t.horse,heal:t.heal,d:0,o,v:t.v*(.94+this.rnd()*.12),hp,max:hp,arm:t.arm,r:t.r,atk:(t.atk||0)*26*Math.pow(1.095,this.n),rg:t.rg||0,spd:.7,cd:1,rage:0,cm:1,g:1,buff:0,stun:0,slow:0,sw:0,face:1,team:1,lv:this.n*2+1};this.put(w);this.wk.push(w);if(h)this.ev.push(['boss',h.n])}
- spawnBeast(){const b=this.beast,hp=this.hp0*70;const w={kind:'beast',beast:b.id,n:b.n,hero:true,q:2,sk:b.sk,h:{sn:b.n+' nổi giận'},s:2.2,boss:1,d:0,o:0,v:b.id=='long'?.75:b.id=='vu'?.42:.6,hp,max:hp,arm:b.id=='vu'?110:50,r:0,atk:62*Math.pow(1.095,this.n),rg:2.6,spd:.7,cd:1,rage:0,cm:1,g:1,buff:0,stun:0,slow:0,sw:0,face:1,team:1,lv:this.lv};this.put(w);this.wk.push(w);this.ev.push(['boss',b.n])}
+  const w={kind:e.k,id:h?h.id:'e_'+e.k+ch,look,wp:h?h.wp:t.wp,n:h?h.n:t.n,hero:!!h,q:h?h.q:-1,wt:Math.min(4,h?1+this.n/10:this.n/18)|0,at:Math.min(4,h?1+this.n/10:this.n/25)|0,sk:h&&!e.mini?h.sk:null,h,s:t.s*(e.mini?.85:1),boss:t.boss,horse:t.horse,heal:t.heal,d:0,o,v:t.v*(.94+this.rnd()*.12),hp,max:hp,arm:t.arm,r:t.r,atk:(t.atk||0)*26*foeMul(this.n,1.095),rg:t.rg||0,spd:.7,cd:1,rage:0,cm:1,g:1,buff:0,stun:0,slow:0,sw:0,face:1,team:1,lv:this.n*2+1};this.put(w);this.wk.push(w);if(h)this.ev.push(['boss',h.n])}
+ spawnBeast(){const b=this.beast,hp=this.hp0*70;const w={kind:'beast',beast:b.id,n:b.n,hero:true,q:2,sk:b.sk,h:{sn:b.n+' nổi giận'},s:2.2,boss:1,d:0,o:0,v:b.id=='long'?.75:b.id=='vu'?.42:.6,hp,max:hp,arm:b.id=='vu'?110:50,r:0,atk:62*foeMul(this.n,1.095),rg:2.6,spd:.7,cd:1,rage:0,cm:1,g:1,buff:0,stun:0,slow:0,sw:0,face:1,team:1,lv:this.lv};this.put(w);this.wk.push(w);this.ev.push(['boss',b.n])}
  // Công thành: cho tướng xuất quân chạy theo đường
  send(id,lv,star,gear){const u=this.mkUnit(id,lv,star,gear,0);Object.assign(u,{kind:'ally',d:0,o:(this.rnd()-.5)*.4,v:.62,s:1.1,hp:u.hp*2.4,max:u.max*2.4,lv});this.put(u);this.wk.push(u);this.combo();this.ev.push('horn');return u}
  put(w){const[x,y]=this.pos(w.d),b=this.pos(w.d+.1);const dx=b[0]-x,dy=b[1]-y;w.x=x+(dy?w.o:0);w.y=y+(dx?w.o:0);if(dx||dy){w.dx=dx;w.dy=dy}}
@@ -50,7 +58,7 @@ class Battle{
  near(L,x,y,r){return L.filter(e=>!(e.hp<=0)&&Math.hypot(e.x-x,e.y-y)<=r)}
  attack(u,t,F){const D=this.dmgOf(u),k=u.kind=='beast'?'cleave':WP[u.wp]?.hit||'one';u.sw=.28;u.tx=t.x;u.ty=t.y;u.rage+=u.kind=='tuong'||u.kind=='beast'?9:11;
   if(k=='arrow'||k=='orb')this.pj.push({k,x:u.x,y:u.y,t,D,u,s:k=='arrow'?11:7});
-  else{this.fx.push({k:'slash',x:u.x,y:u.y,x2:t.x,y2:t.y,w:u.wp,t:.2,T:.2,q:u.q});
+  else{this.fx.push({k:'slash',x:u.x,y:u.y,x2:t.x,y2:t.y,w:u.wp,t:.2,T:.2,q:u.wt});
    if(k=='one')this.hit(t,D,u);else if(k=='cleave')this.near(F,t.x,t.y,.85).slice(0,4).forEach((e,i)=>this.hit(e,D*(e==t?1:.55),u));
    else{this.hit(t,D,u);const a=Math.atan2(t.y-u.y,t.x-u.x);F.filter(e=>e!=t&&Math.hypot(e.x-u.x,e.y-u.y)<=u.rg+.5&&Math.abs(Math.sin(Math.atan2(e.y-u.y,e.x-u.x)-a))<.3&&Math.cos(Math.atan2(e.y-u.y,e.x-u.x)-a)>0).slice(0,3).forEach(e=>this.hit(e,D*.7,u))}}}
  cast(u,t,F){const k=u.sk,s=SK[k],D=this.dmgOf(u)*s.m;u.rage=0;u.sw=.4;this.fx.push({k:'name',x:u.x,y:u.y,s:u.h.sn,c:QUAL[u.q]?.c||'#fff',t:1.1,T:1.1});this.ev.push('skill');const A=this.wk.includes(u)?this.wk:this.tw.filter(a=>a.ko<=0);

@@ -103,4 +103,5 @@ const TIER=[{n:'Thường',c:'#c9c2b5',b:.1},{n:'Tốt',c:'#7fd06a',b:.2},{n:'Hi
 const GEAR={dao:['Đao sắt','Phác Đao','Cổ Đĩnh Đao','Yển Nguyệt Đao'],thuong:['Thương gỗ','Thương thép','Nhai Giác Thương','Long Đảm Thương'],
  kiem:['Kiếm sắt','Kiếm thép','Thanh Công Kiếm','Ỷ Thiên Kiếm'],kich:['Kích sắt','Song Kích','Đại Thiết Kích','Phương Thiên Kích'],
  cung:['Cung tre','Cung sừng','Thước Họa Cung','Vạn Thạch Cung'],quat:['Quạt giấy','Quạt lông hạc','Quạt Bạch Vũ','Quạt Chu Tước']};
+const ARMOR=['Giáp da','Thiết Giáp','Minh Quang Giáp','Long Lân Giáp'];
 const TRINK={hp:{n:'Ngọc Bội',d:'máu',k:1.6},atk:{n:'Hổ Phù',d:'công',k:.6},spd:{n:'Nhẫn Gió',d:'tốc độ',k:.45},rg:{n:'Mắt Ưng',d:'tầm đánh',k:.3}};
