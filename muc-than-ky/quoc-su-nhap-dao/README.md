@@ -1,6 +1,6 @@
 # Quốc Sư Nhập Đạo – Mục Thần Ký (phim ngắn người hâm mộ)
 
-`quoc-su-nhap-dao.mp4` là bản dựng hoàn chỉnh (1080p), `thumbnail.jpg` là ảnh bìa, `youtube.md` là tiêu đề, mô tả và thẻ.
+Bản phim hoàn chỉnh `quoc-su-nhap-dao.mp4` (1080p, 3 phút 22 giây) không đưa lên repo vì có trích hình gốc và repo đang công khai; `thumbnail.jpg` là ảnh bìa, `youtube.md` là tiêu đề, mô tả và thẻ.
 
 ## Sửa và dựng lại
 
