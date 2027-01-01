@@ -1,6 +1,6 @@
 # Video hướng dẫn: làm phim hoạt hình bằng điện thoại, 8 bước
 
-Video dọc 1080×1920, 24 hình/giây, khoảng 2 phút 30. Lấy quy trình thật của kênh @thandangkechuyen làm ví dụ.
+Video dọc 1080×1920, 24 hình/giây, khoảng 2 phút 38. Lấy quy trình thật của kênh @thandangkechuyen làm ví dụ.
 
 - `noi-dung-dang.txt`: tiêu đề, mô tả, câu mẫu, caption TikTok
 - `bia.jpg`: ảnh bìa
