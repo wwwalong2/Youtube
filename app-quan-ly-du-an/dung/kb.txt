@@ -1,0 +1,22 @@
+# mỗi dòng 1 câu. | = ngắt phụ đề, *..* = tô màu, {..} = cách đọc thay cho chữ ngay trước, @N = nghỉ thêm sau câu (giây)
+Chủ đầu tư|đưa cái *mẫu Excel{Ếch xeo}*,|bắt mình điền|*đúng y mẫu*.
+*Khối lượng*,|*vật tư*,|*nhân lực*,|*máy móc*,|*tiến độ*.@.1
+Ngồi *chép tay*|từng ô một,|*oải* lắm!@.3
+Nên tui làm|app *Quản Lý Dự Án*.|Nạp mẫu vô,|nó *tự điền*.@.35
+*Bước một*:|mở mục|*Hồ sơ trình*|*thi công*.@.2
+*Bước hai*:|chọn|*Ráp theo mẫu*|*chủ đầu tư*.@.2
+*Bước ba*:|nạp *file mẫu*.|Excel{Ếch xeo} *đời cũ*,|*đời mới*|đều nhận.@.2
+*Bước bốn*:|bấm *Ráp và xuất Excel{Ếch xeo}*.|*Xong*!@.4
+Giờ coi app|*tự làm*|*năm việc* nè.@.25
+*Một*:|tự *nhận ra bảng*|có sẵn trong mẫu,|rồi *điền vô*.@.1
+*Thiếu dòng*|thì nó *tự thêm*,|*tổng cộng*|chạy theo luôn.@.3
+*Hai*:|bảng *tiến độ*|có cột tuần, cột ngày,|nó *tô thanh* cho.@.1
+*Thiếu cột*|thì nó *nối thêm*.@.3
+*Ba*:|*phiếu trình mẫu*.|Mỗi *vật tư*|ra *một sheet{sít}* riêng.@.3
+*Bốn*:|*bản vẽ*.|Mỗi tờ *A3{a ba}*|in đúng *một trang*.@.3
+*Năm*:|phần nào mẫu|*không có chỗ*,|nó để *sheet{sít} mới*|ở cuối file.@.1
+Muốn đặt *chỗ khác*|thì chọn lại|ở phần|*Đưa vào hồ sơ*.@.3
+Còn mẫu *Word{Guốt}*|thì vẫn *ra Word{Guốt}*|như thường.@.3
+Nhớ *mở file coi lại*|một lượt|rồi hãy *gửi đi*.@.4
+*Bốn bước* thôi.|*Chụp màn hình* lại|để dành xài.@2.2
+*Follow* nha,|để xem thêm|*nhiều hướng dẫn* nữa!@1.3

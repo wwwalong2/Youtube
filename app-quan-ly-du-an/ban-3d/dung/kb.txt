@@ -1,0 +1,16 @@
+# mỗi dòng 1 câu. | = ngắt phụ đề, *..* = tô màu, {..} = cách đọc thay cho chữ ngay trước, @N = nghỉ thêm sau câu (giây)
+Có *bản vẽ* rồi|mà còn ngồi|*đếm tay* từng món?@.1
+Để app|*Quản Lý Dự Án*|làm cho.@.35
+*Quăng bản vẽ* vô.@.55
+App *đọc bản vẽ*,|món nào|*bao nhiêu cái*,
+nó ra luôn|*bảng khối lượng*.@.6
+Tới *tủ rack{rách}*,|app cũng|*tự vẽ* luôn.@.2
+*Thiết bị* nào|nằm *chỗ nào*,|nó *xếp vô tủ*.@.5
+Rồi ra|*sơ đồ tủ*,|nhìn là biết|*món nào ở đâu*.@.6
+Chủ đầu tư|có *mẫu Excel{Ếch xeo}* riêng?|*Nạp mẫu vô*,|nó *tự điền*.@.45
+Bảng *tiến độ*|thì nó *tô thanh*.@.35
+*Vật tư*|thì mỗi món|*một phiếu trình*.@.35
+*Bản vẽ*|thì mỗi tờ|in đúng *một trang*.@.4
+Bấm một nút|là *ra nguyên bộ*|*hồ sơ*.@.6
+Nhớ *coi lại số*|rồi hãy *gửi đi* nha.@.35
+*Follow* nha,|để xem thêm|*nhiều hướng dẫn* nữa!@1.5

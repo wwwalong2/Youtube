@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/anton/index.css">
+<link rel="stylesheet" href="node_modules/@fontsource/be-vietnam-pro/600.css"><link rel="stylesheet" href="node_modules/@fontsource/be-vietnam-pro/800.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#1d1410}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#toi{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(transparent,rgba(24,15,10,.38) 36%,rgba(24,15,10,.72) 100%)}
+#ui{position:absolute;inset:0;overflow:hidden}
+#cap{position:absolute;left:60px;width:960px;top:1330px;height:270px}
+#cap div div{line-height:1.22;text-wrap:balance}#cap b{font-weight:400;color:#f4b233}
+#mh{position:absolute;left:60px;top:1262px;padding:3px 18px 5px;background:rgba(29,20,16,.78);border-radius:20px;font:600 30px/1.4 'Be Vietnam Pro';color:#fbeecb}
+.an{font-family:Anton;line-height:1.14;text-transform:uppercase;paint-order:stroke fill;-webkit-text-stroke-color:#1d1410;stroke-linejoin:round;letter-spacing:.5px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><canvas id="gl" width="1080" height="1920"></canvas><div id="toi"></div><div id="ui"></div><div id="cap"></div><div id="mh">Hình 3D minh hoạ</div>
+<script src="lib.js"></script><script type="module" src="canh.js"></script></body></html>

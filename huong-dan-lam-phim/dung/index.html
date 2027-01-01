@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/anton/index.css">
+<link rel="stylesheet" href="node_modules/@fontsource/be-vietnam-pro/600.css"><link rel="stylesheet" href="node_modules/@fontsource/be-vietnam-pro/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/700.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#1d1410}
+#st{position:absolute;inset:0;overflow:hidden}#rays{position:absolute;inset:0}
+#dots{position:absolute;inset:0;background:radial-gradient(circle,rgba(29,20,16,.16) 0 2.2px,transparent 2.6px) 0 0/13px 13px;-webkit-mask:linear-gradient(transparent 20%,#000 68%)}
+#sc,#hd{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#band{position:absolute;left:0;top:1290px;width:1080px;height:630px;background:#1d1410}
+#band:before{content:'';position:absolute;left:-20px;right:-20px;top:-22px;height:40px;background:#f4b233;border-top:8px solid #1d1410;border-bottom:8px solid #1d1410;transform:rotate(-.7deg)}
+#cap{position:absolute;left:70px;width:910px;top:52px;height:260px;color:#fbeecb;font-family:Anton;text-transform:uppercase}
+#cap div div{line-height:1.2;text-wrap:balance;letter-spacing:.5px}#cap b{font-weight:400;color:#f4b233}
+#wm{position:absolute;left:0;width:1080px;top:1228px;text-align:center;font:800 30px 'Be Vietnam Pro';color:#fff;-webkit-text-stroke:7px #1d1410;paint-order:stroke fill;opacity:.92}
+.an{font-family:Anton;line-height:1.14;text-transform:uppercase;paint-order:stroke fill;-webkit-text-stroke-color:#1d1410;stroke-linejoin:round;letter-spacing:.5px}
+.q1{background:linear-gradient(#d8322a,#d8322a) no-repeat 0 100%/var(--k,0%) 100%;border-radius:8px}.hi{color:#f4b233}
+.code{font:700 24px/1.745 'JetBrains Mono';white-space:pre;color:#fbeecb}.code i{font-style:normal;color:#f4b233}.code u{text-decoration:none;color:#7fd0c4}.code s{text-decoration:none;color:#ef8a7c}
+</style></head><body><div id="st"><div id="rays"></div><div id="dots"></div><div id="sc"></div><div id="hd"></div><div id="wm"></div><div id="band"><div id="cap"></div></div></div>
+<script src="eng.js"></script><script src="canh.js"></script>
+<script>window.ready=(async()=>{const [d,w]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('wave.json').then(r=>r.json())]);window.WV=w;await document.fonts.ready;await Promise.all(['92px Anton','600 40px "Be Vietnam Pro"','800 40px "Be Vietnam Pro"','700 27px "JetBrains Mono"'].map(f=>document.fonts.load(f,'Việt ở ẩm ế aA')));boot(d);await seek(0);return d.dur})()</script></body></html>

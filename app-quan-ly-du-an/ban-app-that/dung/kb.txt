@@ -1,0 +1,21 @@
+# mỗi dòng 1 câu. | = ngắt phụ đề, *..* = tô màu, {..} = cách đọc thay cho chữ ngay trước, @N = nghỉ thêm sau câu (giây)
+*Quăng bản vẽ trống* vô,|app *tự đặt camera*,|*ra khối lượng* luôn.@.25
+Đây là *app thật*,|quay *thẳng màn hình* nha.@.3
+Vô *Dự án mới*,|bấm *Chọn file*,|đưa *mặt bằng* vô.@.35
+Nó *đọc bản vẽ*,|rồi tự rải *camera*,|*tủ rack{rách}*, *đường cáp*.@.6
+*82{Tám mươi hai} camera*,|*19{mười chín} tủ rack{rách}*,|chừng *5{năm} giây*.@.45
+Muốn *kín hơn*|thì bấm *Dày*,|nó lên *130{một trăm ba mươi} cái*.@.5
+Bấm *Lưu*|là ra *bảng khối lượng*,|món nào *bao nhiêu*|ghi rõ hết.@.5
+Có luôn|*mô hình 3D{ba đê}*|để coi *công trình*.@.5
+Tới *tủ rack{rách}*,|app *vẽ từng tủ* một.@.2
+*Mặt trước*, *mặt bên*,|*sơ đồ đấu nối*,|cổng nào *cắm gì*.@.4
+*Tủ rack{rách} 3D{ba đê}* cũng có,|thiết bị *như thật*,|*cắm dây* sẵn luôn.@.8
+Tủ nào|cũng có *tờ riêng*.@.7
+*Biện pháp thi công*|nó cũng *soạn sẵn*.@.5
+Còn *tiến độ thi công*|thì chỉ cần|nhập *số ngày*.@.5
+Nó *tự tính*,|rồi *rải công việc*|ra từng ngày.@.9
+Chủ đầu tư|có *mẫu riêng*|thì *nạp mẫu* vô,|bấm *Ráp và xuất Excel{Ếch xeo}*.@.3
+*23{Hai mươi ba} tờ bản vẽ*,|chừng *7{bảy} giây*|là ráp xong.@.4
+Mở *Excel{Ếch xeo}* ra|là có đủ|*bản vẽ*, *biện pháp*,|*vật tư*.@.5
+Chỗ nào *tô vàng*|là app *chưa biết*,|mình *điền* rồi hãy gửi.@.45
+Ai *cần*|thì *mình share*|*cho* nhé!@1.6

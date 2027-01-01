@@ -1,0 +1,41 @@
+# mỗi dòng 1 câu. | = ngắt phụ đề, *..* = tô màu, {..} = cách đọc thay cho chữ ngay trước, @N = nghỉ thêm sau câu (giây)
+Mấy tập phim này|tui làm *chỉ bằng*|*một cái điện thoại*.
+*Không biết vẽ*.|*Không biết dựng*.|Chỉ *nhắn tin*.@.15
+*Tám bước*.|Làm theo *là ra*.@.35
+Chuẩn bị:|cài app *Claude{Clốt}*,|bản *trả phí*,|rồi mở thẻ *Code{Cốt}*.
+Nối với *GitHub{Ghít Hắp}*,|chọn một *kho*|để *chứa file*.@.35
+*Bước một*:|gửi *đề bài*.|Ghi rõ *bốn thứ*.
+*Khổ hình*,|*thời lượng*,|*giọng điệu*,|và *điều cấm*.@.25
+Cuối tin nhắn|nhớ thêm câu này:|cho tui xem *phân cảnh*|*trước khi dựng*.
+Sai thì sửa *ngay từ nháp*,|khỏi *làm lại cả phim*.@.35
+*Bước hai*:|chọn *kiểu vẽ*.|Đừng *tả bằng lời*.
+Bảo nó *vẽ thử bốn kiểu*,|rồi bạn *chọn một*.@.1
+Tui để mỗi nước *một kiểu*.|Nhật Bản *truyện tranh*.|Việt Nam *mực tàu*.|Babylon *rối bóng*.
+Chọn rồi|thì *giữ nguyên*|*cả mùa*.@.35
+*Bước ba*:|*giọng đọc*.|Nhắn hai chữ:|*giọng nam*.
+Nó xin *quyền mạng*|để tải giọng,|bạn *đọc rồi duyệt*.
+*Phụ đề*|nó tự canh|*theo tiếng*.
+Nghe *nhanh quá*?|Nhắn:|hơi nhanh,|*làm chi tiết xíu*.@.35
+*Bước bốn*:|*vẽ và dựng*.|Phần này|*nó làm hết*.
+Nó viết *code{cốt}*,|*vẽ từng khung hình*,|rồi thêm *nhạc*|và *tiếng động*.
+Một tập *hai phút rưỡi*|là hơn *ba ngàn rưỡi*|*khung hình*.@.35
+*Bước năm*,|*quan trọng nhất*:|xem xong rồi *chê*.
+Đừng nhắn:|*sửa cho đẹp hơn đi*.|Nó *không biết*|*sửa chỗ nào*.
+Nhắn vầy nè:|*tập sáu* lủng củng|ở đoạn *Hades{Ha Đét} ế vợ*.
+Hoặc là:|bỏ bớt mấy tiếng|*oành oành* đi,|*chói tai*.
+Cứ nói đủ:|*tập nào*,|*đoạn nào*,|*sai cái gì*.@.35
+*Bước sáu*:|*bìa* và *tên kênh*.|Làm *ngay từ tập đầu*.
+Tui *quên* dán tên kênh,|phải làm lại|*bốn mươi tám* video.
+Chữ trên bìa|để *gần giữa*.|Sát mép là|TikTok *che mất*.@.35
+*Bước bảy*:|nối *Zernio{Giéc ni ô}*.|App này *đăng hộ*|lên *YouTube* và *TikTok*.@.15
+Một:|vào *zernio.com{Giéc ni ô chấm com}*,|tạo *tài khoản*.@.1
+Hai:|bấm *New connection{Niu Con néc sần}*,|nối *YouTube*,|rồi nối *TikTok*.@.15
+Ba:|qua *Claude{Clốt}*,|mở trang *Connectors{Con néc tờ}*,|bấm *Add{Át}*.@.1
+*Dán link này* vào,|rồi *đăng nhập*|*Zernio{Giéc ni ô}* là xong.@.5
+Nhắn thử một câu:|Zernio{Giéc ni ô} *nối được*|*kênh nào* rồi?@.5
+*Bước tám*:|*lên lịch đăng*.|Nhắn nó:|*một ngày ba tập*,|kèm *giờ đăng*.
+Nhớ coi *bài đầu tiên*|*lên thiệt chưa*,|rồi hãy *đi ngủ*.@.4
+Còn tui|*lên lịch xong* rồi,|tới tận|*hết năm 2027{hai không hai bảy}*.@.1
+Giờ chỉ|*ngồi chờ*|coi *thành quả ra sao*!@.4
+*Đủ tám bước* đây.|*Chụp màn hình* lại|để dành làm theo.@2.6
+*Follow* nha,|để xem thêm|*nhiều hướng dẫn* nữa!@1.3

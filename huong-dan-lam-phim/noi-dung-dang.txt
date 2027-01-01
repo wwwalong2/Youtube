@@ -1,0 +1,30 @@
+TIÊU ĐỀ YOUTUBE
+Làm Phim Hoạt Hình Bằng Điện Thoại: 8 Bước, Không Cần Biết Vẽ
+
+MÔ TẢ (YouTube, dán luôn câu mẫu để người xem chép)
+Tui làm hơn 100 tập hoạt hình trong 1 tuần, chỉ bằng nhắn tin với Claude trên điện thoại. Đây là đủ 8 bước, có luôn cách nối Zernio để nó tự lên lịch đăng.
+
+Câu mẫu để chép:
+1. Đề bài: "Làm video dọc 1080×1920, dài 20 giây. Kể chuyện Odin đổi mắt. Hài, nhanh, 3 giây đầu phải gây tò mò. Chữ đừng sát mép dưới, mép phải. Nhân vật đừng giống phim có sẵn. Cho tôi xem phân cảnh (storyboard) trước khi dựng."
+2. Kiểu vẽ: "Làm mẫu tập 1 theo 4 kiểu vẽ, tôi chọn 1 để làm cả bộ."
+3. Giọng đọc: "Giọng nam." / "Video hơi nhanh, làm chi tiết xíu."
+4. Vẽ và dựng: nó làm, bạn chờ.
+5. Chê cho đúng chỗ: "Tập 6 lủng củng ở đoạn Hades ế vợ." / "Bỏ bớt mấy tiếng oành oành đi, chói tai."
+6. Bìa và tên kênh: làm ngay từ tập 1, chữ bìa để gần giữa.
+7. Nối Zernio (app đăng bài hộ):
+   - Vào zernio.com, tạo tài khoản.
+   - Mở Connections, bấm New connection, nối YouTube rồi nối TikTok. (Giá tháng 1/2027: 2 kênh đầu miễn phí.)
+   - Mở claude.ai/customize/connectors, bấm Add, chọn Add custom connector.
+   - Dán link: https://mcp.zernio.com/v2/mcp
+   - Bấm Continue, bấm Add, rồi đăng nhập Zernio. Không cần mã API.
+   - Nhắn thử: "Zernio nối được kênh nào rồi?" Nếu nó chưa thấy thì mở phiên mới.
+8. Lên lịch: "Dùng Zernio lên lịch 1 ngày 3 tập cho YouTube và TikTok: 6h30, 10h30, 16h30."
+
+Khoe xíu: tui đã lên lịch xong tới hết năm 2027. Giờ chỉ ngồi chờ coi thành quả ra sao!
+
+Follow để xem thêm nhiều hướng dẫn nữa nha!
+#lamvideo #hoathinh #ai #claude #zernio #huongdan #shorts
+
+CAPTION TIKTOK
+Không biết vẽ vẫn làm được phim hoạt hình, chỉ cần biết nhắn tin và biết chê 😂 Có luôn cách nối Zernio để nó tự lên lịch đăng. Lưu lại 8 bước này nha! Follow để xem thêm hướng dẫn.
+#lamvideo #hoathinh #ai #huongdan #hoccungtiktok #xuhuong
