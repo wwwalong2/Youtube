@@ -1,0 +1,242 @@
+{
+ "title": "Trưởng Thôn Chỉ Điểm Quốc Sư Nhập Đạo",
+ "lines": [
+  {
+   "id": "h1",
+   "shot": "hook",
+   "who": "nar",
+   "text": "Ông là người mạnh nhất dưới thần cảnh. Là kiếm thần của đương thời.",
+   "gap": 0.5
+  },
+  {
+   "id": "h2",
+   "shot": "hook",
+   "who": "nar",
+   "text": "Vậy mà người dạy ông bước cuối cùng, lại là một ông lão không tay, không chân.",
+   "gap": 4.2
+  },
+  {
+   "id": "a1",
+   "shot": "tower",
+   "who": "nar",
+   "text": "Duyên Khang quốc sư, Giang Bạch Khuê. Hôm ấy, ông đứng trên lầu thành, mang theo vết thương do thần linh để lại.",
+   "gap": 0.5
+  },
+  {
+   "id": "a2",
+   "shot": "army",
+   "who": "nar",
+   "text": "Ngoài kia, đại quân Man Địch phủ đen cả thảo nguyên.",
+   "gap": 1.0
+  },
+  {
+   "id": "b1",
+   "shot": "arrive",
+   "who": "nar",
+   "text": "Giữa lúc đó, một chiếc xe gỗ lăn tới. Trên xe là một ông lão, không còn tay, cũng chẳng còn chân.",
+   "gap": 0.4
+  },
+  {
+   "id": "b2",
+   "shot": "limbs",
+   "who": "nar",
+   "text": "Ông khẽ nhắm mắt. Nguyên khí vàng kim tràn ra, ngưng thành đôi tay, rồi ngưng thành đôi chân. Và ông đứng dậy.",
+   "gap": 0.5
+  },
+  {
+   "id": "b3",
+   "shot": "limbs",
+   "who": "nar",
+   "text": "Ở Tàn Lão Thôn, người ta chỉ gọi ông là trưởng thôn. Nhưng nhiều năm về trước, thiên hạ gọi ông là: Kiếm Thần.",
+   "gap": 0.9
+  },
+  {
+   "id": "b4",
+   "shot": "limbs",
+   "who": "nar",
+   "text": "Tô Mặc Già năm ấy, một người, một kiếm, bước ra từ biển máu.",
+   "gap": 0.5
+  },
+  {
+   "id": "c1",
+   "shot": "chief_cu",
+   "who": "chief",
+   "text": "Quốc sư. Nhìn cho kỹ. Ta chỉ vung một kiếm.",
+   "gap": 1.6
+  },
+  {
+   "id": "c2",
+   "shot": "sea",
+   "who": "nar",
+   "text": "Một kiếm Khai Hoàng, huyết uông dương!",
+   "gap": 1.2
+  },
+  {
+   "id": "c3",
+   "shot": "sea",
+   "who": "nar",
+   "text": "Kiếm quang nhiều không đếm xuể. Nhưng đáng sợ nhất là, không có đạo kiếm quang nào giống đạo kiếm quang nào.",
+   "gap": 1.0
+  },
+  {
+   "id": "d1",
+   "shot": "preceptor_cu",
+   "who": "pre",
+   "text": "Đây, đã không còn là kiếm pháp nữa.",
+   "gap": 0.6
+  },
+  {
+   "id": "d2",
+   "shot": "chief_cu2",
+   "who": "chief",
+   "text": "Vậy ngươi nói xem, nó là gì?",
+   "gap": 0.7
+  },
+  {
+   "id": "d3",
+   "shot": "preceptor_cu",
+   "who": "pre",
+   "text": "Là đạo.",
+   "gap": 1.2
+  },
+  {
+   "id": "d4",
+   "shot": "two",
+   "who": "chief",
+   "text": "Kiếm pháp của ngươi, đã tới cực hạn chưa?",
+   "gap": 0.7
+  },
+  {
+   "id": "d5",
+   "shot": "two",
+   "who": "pre",
+   "text": "Chỉ còn thiếu một chút.",
+   "gap": 0.8
+  },
+  {
+   "id": "d6",
+   "shot": "chief_cu2",
+   "who": "chief",
+   "text": "Một chút ấy, có người đi cả đời cũng không qua nổi. Để ta giúp ngươi.",
+   "gap": 1.0
+  },
+  {
+   "id": "e1",
+   "shot": "thrust",
+   "who": "nar",
+   "text": "Ông đâm ra một kiếm. Rất chậm. Rất đỗi bình thường.",
+   "gap": 0.5
+  },
+  {
+   "id": "e2",
+   "shot": "thrust",
+   "who": "nar",
+   "text": "Vậy mà trời đất trước mắt quốc sư, bỗng đổi khác.",
+   "gap": 1.6
+  },
+  {
+   "id": "f1",
+   "shot": "inner",
+   "who": "chief",
+   "fx": "echo",
+   "text": "Pháp, là thứ người khác để lại cho ngươi. Đạo, là thứ chính ngươi phải bước ra.",
+   "gap": 0.8
+  },
+  {
+   "id": "f2",
+   "shot": "inner",
+   "who": "chief",
+   "fx": "echo",
+   "text": "Ta hỏi ngươi. Kiếm của ngươi, vì điều gì mà rút ra khỏi vỏ?",
+   "gap": 1.2
+  },
+  {
+   "id": "f3",
+   "shot": "inner_pre",
+   "who": "pre",
+   "fx": "echo",
+   "text": "Để giết thần.",
+   "gap": 1.1
+  },
+  {
+   "id": "f4",
+   "shot": "people",
+   "who": "pre",
+   "fx": "echo",
+   "text": "Để người cày ruộng, người đưa đò, đứa trẻ đọc sách bên đèn, không còn phải quỳ trước thần linh.",
+   "gap": 0.6
+  },
+  {
+   "id": "f5",
+   "shot": "people",
+   "who": "pre",
+   "fx": "echo",
+   "text": "Đạo của thánh nhân, vốn không khác việc thường ngày của bách tính. Kiếm của ta, là vì họ.",
+   "gap": 1.0
+  },
+  {
+   "id": "f6",
+   "shot": "inner",
+   "who": "chief",
+   "fx": "echo",
+   "text": "Vậy thì, rút thanh kiếm ấy ra đi.",
+   "gap": 1.2
+  },
+  {
+   "id": "g1",
+   "shot": "swords",
+   "who": "nar",
+   "text": "Vạn kiếm trong lòng ông, tan thành một.",
+   "gap": 0.5
+  },
+  {
+   "id": "g2",
+   "shot": "swords",
+   "who": "nar",
+   "text": "Không còn chiêu. Không còn thức. Chỉ còn lại đạo.",
+   "gap": 1.0
+  },
+  {
+   "id": "g3",
+   "shot": "clash",
+   "who": "nar",
+   "text": "Hai mũi kiếm chạm nhau, không một tiếng động.",
+   "gap": 6.4
+  },
+  {
+   "id": "i1",
+   "shot": "bow",
+   "who": "pre",
+   "text": "Sáng nghe đạo, chiều chết cũng cam lòng. Xin tiền bối nhận của Giang Bạch Khuê một lạy.",
+   "gap": 0.8
+  },
+  {
+   "id": "i2",
+   "shot": "bow",
+   "who": "chief",
+   "text": "Đứng lên đi. Ta không thu đồ đệ. Một chút còn thiếu kia, là tự ngươi bước qua. Ta chỉ mở cửa mà thôi.",
+   "gap": 1.1
+  },
+  {
+   "id": "j1",
+   "shot": "leave",
+   "who": "nar",
+   "text": "Ông lão quay lưng. Đôi chân nguyên khí tan dần vào trong gió.",
+   "gap": 0.7
+  },
+  {
+   "id": "j2",
+   "shot": "leave",
+   "who": "nar",
+   "text": "Có những cuộc gặp gỡ, chỉ một lần thôi, đã hơn vô số lần ở chốn nhân gian.",
+   "gap": 1.4
+  },
+  {
+   "id": "k1",
+   "shot": "end",
+   "who": "nar",
+   "text": "Còn bạn, một chút còn thiếu của bạn là gì?",
+   "gap": 5.5
+  }
+ ]
+}
