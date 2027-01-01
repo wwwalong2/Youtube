@@ -12,27 +12,30 @@ Sai thì sửa *ngay từ nháp*,|khỏi *làm lại cả phim*.@.35
 Bảo nó *vẽ thử bốn kiểu*,|rồi bạn *chọn một*.@.1
 Tui để mỗi nước *một kiểu*.|Nhật Bản *truyện tranh*.|Việt Nam *mực tàu*.|Babylon *rối bóng*.
 Chọn rồi|thì *giữ nguyên*|*cả mùa*.@.35
-*Bước ba*:|*kịch bản*.|Câu đầu tiên|phải *gây tò mò*.@2.45
-Câu nào cũng *ngắn*.|Cuối tập|thì *hẹn tập sau*.@.35
-*Bước bốn*:|*giọng đọc*.|Nhắn hai chữ:|*giọng nam*.
+*Bước ba*:|*giọng đọc*.|Nhắn hai chữ:|*giọng nam*.
 Nó xin *quyền mạng*|để tải giọng,|bạn *đọc rồi duyệt*.
 *Phụ đề*|nó tự canh|*theo tiếng*.
 Nghe *nhanh quá*?|Nhắn:|hơi nhanh,|*làm chi tiết xíu*.@.35
-*Bước năm*:|*vẽ và dựng*.|Phần này|*nó làm hết*.
+*Bước bốn*:|*vẽ và dựng*.|Phần này|*nó làm hết*.
 Nó viết *code{cốt}*,|*vẽ từng khung hình*,|rồi thêm *nhạc*|và *tiếng động*.
 Một tập *hai phút rưỡi*|là hơn *ba ngàn rưỡi*|*khung hình*.@.35
-*Bước sáu*,|*quan trọng nhất*:|xem xong rồi *chê*.
+*Bước năm*,|*quan trọng nhất*:|xem xong rồi *chê*.
 Đừng nhắn:|*sửa cho đẹp hơn đi*.|Nó *không biết*|*sửa chỗ nào*.
 Nhắn vầy nè:|*tập sáu* lủng củng|ở đoạn *Hades{Ha Đét} ế vợ*.
 Hoặc là:|bỏ bớt mấy tiếng|*oành oành* đi,|*chói tai*.
 Cứ nói đủ:|*tập nào*,|*đoạn nào*,|*sai cái gì*.@.35
-*Bước bảy*:|*bìa* và *tên kênh*.|Làm *ngay từ tập đầu*.
+*Bước sáu*:|*bìa* và *tên kênh*.|Làm *ngay từ tập đầu*.
 Tui *quên* dán tên kênh,|phải làm lại|*bốn mươi tám* video.
 Chữ trên bìa|để *gần giữa*.|Sát mép là|TikTok *che mất*.@.35
-*Bước tám*:|*lên lịch đăng*.|Nối một app lên lịch|với *YouTube* và *TikTok*.
-Rồi nhắn:|*một ngày ba tập*,|kèm *giờ đăng*.
+*Bước bảy*:|nối *Zernio{Giéc ni ô}*.|App này *đăng hộ*|lên *YouTube* và *TikTok*.@.15
+Một:|vào *zernio.com{Giéc ni ô chấm com}*,|tạo *tài khoản*.@.1
+Hai:|bấm *New connection{Niu Con néc sần}*,|nối *YouTube*,|rồi nối *TikTok*.@.15
+Ba:|qua *Claude{Clốt}*,|mở trang *Connectors{Con néc tờ}*,|bấm *Add{Át}*.@.1
+*Dán link này* vào,|rồi *đăng nhập*|*Zernio{Giéc ni ô}* là xong.@.5
+Nhắn thử một câu:|Zernio{Giéc ni ô} *nối được*|*kênh nào* rồi?@.5
+*Bước tám*:|*lên lịch đăng*.|Nhắn nó:|*một ngày ba tập*,|kèm *giờ đăng*.
 Nhớ coi *bài đầu tiên*|*lên thiệt chưa*,|rồi hãy *đi ngủ*.@.4
-Còn tui|*lên lịch xong* rồi:|*hơn hai trăm* lượt đăng,|tới tận *qua Tết 2027{hai không hai bảy}*.
+Còn tui|*lên lịch xong* rồi,|tới tận|*hết năm 2027{hai không hai bảy}*.@.1
 Giờ chỉ|*ngồi chờ*|coi *thành quả ra sao*!@.4
 *Đủ tám bước* đây.|*Chụp màn hình* lại|để dành làm theo.@2.6
-Bạn muốn làm phim|về *chuyện gì*?|*Bình luận* cho tui.|*Follow* nha!@1.3
+*Follow* nha,|để xem thêm|*nhiều hướng dẫn* nữa!@1.3

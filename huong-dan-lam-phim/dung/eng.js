@@ -4,6 +4,7 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k;
 const pr=(t,a,d)=>clamp((t-a)/d),eo=k=>1-Math.pow(1-k,3),eio=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 const back=k=>{const c=1.9;return k<=0?0:k>=1?1:1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
 const rn=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+const KENH=''; // tên kênh hiện trên hình; để trống = không hiện
 let D,PEND=[];const SC=[];
 const c=(i,j=0)=>D.lines[i].t[j],ce=i=>D.lines[i].end;
 function E(p,css='',html='',cls=''){const e=document.createElement('div');e.style.cssText='position:absolute;'+css;if(cls)e.className=cls;e.innerHTML=html;p.appendChild(e);return e}
@@ -38,15 +39,15 @@ const dau=(p,x,y,s,ok)=>E(p,`left:${x}px;top:${y}px;width:${s}px;height:${s}px;b
 function scene(a,b,col,build,o={}){SC.push({a,b,col,build,o})}
 const hl=s=>s.replace(/\*(.+?)\*/g,'<b>$1</b>');
 let ROOT,CAPS=[],RAYS,CAPBOX,PROG=[],SEEN=[];
-function boot(d){D=d;ROOT=document.getElementById('st');
+function boot(d){D=d;document.getElementById('wm').textContent=KENH;ROOT=document.getElementById('st');
   RAYS=document.getElementById('rays');CAPBOX=document.getElementById('cap');
   for(const s of SC){s.a=s.a();s.b=s.b();s.el=E(document.getElementById('sc'),'inset:0;visibility:hidden');s.up=s.build(s.el,s)}
-  D.lines.forEach((l,i)=>l.chunks.forEach((x,j)=>{const a=l.t[j],b=j+1<l.t.length?l.t[j+1]:(i===13?l.end+.1:i+1<D.lines.length?D.lines[i+1].start:D.dur);const e=E(CAPBOX,'left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center',`<div>${hl(x)}</div>`);CAPS.push({a:a-.04,b:b-.04,e})}));
+  D.lines.forEach((l,i)=>l.chunks.forEach((x,j)=>{const a=l.t[j],b=j+1<l.t.length?l.t[j+1]:(i+1<D.lines.length?D.lines[i+1].start:D.dur);const e=E(CAPBOX,'left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center',`<div>${hl(x)}</div>`);CAPS.push({a:a-.04,b:b-.04,e})}));
   for(let i=0;i<8;i++){const e=E(document.getElementById('band'),`left:${96+i*112}px;top:392px;width:84px;height:84px;border-radius:50%;box-sizing:border-box;border:6px solid ${CR};text-align:center;font:46px/70px Anton`,String(i+1));PROG.push(e)}
   // thu chữ phụ đề cho vừa 1 dòng tối đa 2 hàng
   for(const q of CAPS){const d=q.e.firstChild;let f=104;d.style.fontSize=f+'px';while(d.offsetHeight>f*1.2*2+6&&f>60){f-=4;d.style.fontSize=f+'px'}}
 }
-const PAL={bien:['#e3a52e','#f0bd4b','#f8dd92'],can:['#2f6f8f','#3a82a5','#f4b233'],b1:['#c8402f','#d9553f','#f6c453'],b2:['#2b7f78','#379289','#f4c04a'],b3:['#274a78','#31598d','#efb43a'],b4:['#8a3f6b','#9c4c7b','#f2b941'],b5:['#3b3a66','#484778','#e8643c'],b6:['#d06a2a','#de7c38','#fbe3a4'],b7:['#4a7a3c','#578a48','#f4c04a'],b8:['#24617c','#2e7190','#e4563c'],het:['#b8322b','#c9423a','#f6c453']};
+const PAL={zer:['#a5365a','#b94a6e','#f6c453'],bien:['#e3a52e','#f0bd4b','#f8dd92'],can:['#2f6f8f','#3a82a5','#f4b233'],b1:['#c8402f','#d9553f','#f6c453'],b2:['#2b7f78','#379289','#f4c04a'],b3:['#274a78','#31598d','#efb43a'],b4:['#8a3f6b','#9c4c7b','#f2b941'],b5:['#3b3a66','#484778','#e8643c'],b6:['#d06a2a','#de7c38','#fbe3a4'],b7:['#4a7a3c','#578a48','#f4c04a'],b8:['#24617c','#2e7190','#e4563c'],het:['#b8322b','#c9423a','#f6c453']};
 async function seek(t){PEND=[];
   let cur=null;for(const s of SC){const on=t>=s.a&&t<s.b;s.el.style.visibility=on?'visible':'hidden';s.el.style.display=on?'block':'none';if(on)cur=s}
   if(cur){const P=PAL[cur.col];const r=t*2.2;RAYS.style.background=`radial-gradient(circle at 540px 800px,${P[2]} 0 ${cur.o.sun===0?0:380}px,transparent ${cur.o.sun===0?0:382}px),repeating-conic-gradient(from ${r}deg at 540px 800px,${P[0]} 0 9deg,${P[1]} 9deg 18deg)`;
