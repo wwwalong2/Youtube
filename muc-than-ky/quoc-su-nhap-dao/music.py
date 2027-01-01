@@ -116,8 +116,8 @@ put(flute([("A4", 1), ("C5", .5), ("D5", 1.5), ("C5", .5), ("A4", 1.5), ("G4", .
 s = st("g1"); q = st("g3"); hit = en("g3")+.9
 for i in range(18):
     t = s+i*.48
-    if t < q-.5: put(taiko(50 if i % 4 == 0 else 74, 1.1), t, .14+.012*i, .3*(-1)**i, .4)
-put(pad(["D3", "G3", "A3", "D4"], q-s+.2, 1700, 1, .25), s, .20); fx(riser(q-s), s, .26)
+    if t < q-.5: put(taiko(50 if i % 4 == 0 else 74, 1.1), t, .12+.007*i, .3*(-1)**i, .4)
+put(pad(["D3", "G3", "A3", "D4"], q-s+.2, 1700, 1, .25), s, .20); fx(riser(q-s), s, .15)
 for i in range(16): fx(ring(1500+110*i, 1.3), s+.2+i*(q-s-.6)/16, .02+.001*i, rng.uniform(-.9, .9), .8)
 fx(bell(hz("D6"), 5), q+.05, .04, 0, 1)                                        # im lặng, chỉ một tiếng ngân mảnh
 fx(boom(), hit, .62, 0, .5); fx(ring(1750, 4), hit, .16, 0, 1); put(gong(73, 9), hit, .42, 0, .6); fx(whoosh(2.4, 150, 6000, .25), hit-.3, .34, 0, .6)
@@ -140,7 +140,12 @@ for l in T["lines"]:
     x, _ = sf.read(B/"vo"/f"{l['id']}.wav"); x = x/np.sqrt((x[np.abs(x) > .02]**2).mean())*.125; i = int(l["start"]*SR); x = x[:N-i]; vo[i:i+len(x)] += x
 vr = np.stack([fftconvolve(vo, ir[:, c])[:N] for c in (0, 1)], 1)
 g = fftconvolve(np.abs(vo), np.ones(SR//5)/(SR//5), "same"); g = np.clip(fftconvolve((g > .006)*1., np.hanning(SR//3)/np.hanning(SR//3).sum(), "same"), 0, 1)   # hạ nhạc khi có lời
-mix = vo[:, None]*1.0+vr*.05+(music*.95)*(1-.66*g)[:, None]+(sfx*.9)*(1-.66*g)[:, None]
+bed = (music*.95)*(1-.66*g)[:, None]+(sfx*.9)*(1-.76*g)[:, None]
+need = np.ones(len(vo), np.float32)                         # câu nào giọng chưa hơn nền 8.5 dB thì hạ nền thêm đúng trong câu đó
+for l in T["lines"]:
+    a_, b_ = int(l["start"]*SR), int((l["start"]+l["dur"])*SR); rat = np.sqrt((vo[a_:b_]**2).mean())/np.sqrt((bed[a_:b_]**2).mean()); need[a_:b_] = min(1, rat/10**(8.5/20))
+k_ = int(.3*SR); need = np.convolve(np.pad(need[::100], k_//100, mode="edge"), np.hanning(k_//100*2+1)/np.hanning(k_//100*2+1).sum(), "valid"); bed *= np.interp(np.arange(len(vo)), np.arange(len(need))*100, need).astype(np.float32)[:, None]
+mix = vo[:, None]*1.0+vr*.05+bed
 end = int(T["total"]*SR); mix = mix[:end]; f_ = int(2.2*SR); mix[-f_:] *= np.linspace(1, 0, f_)[:, None]**1.3
 pk = np.abs(mix).max(); mix = np.tanh(mix*1.25)/np.tanh(1.25) if pk > .9 else mix
 sf.write(B/"mix_raw.wav", mix/np.abs(mix).max()*.89, SR)
@@ -149,6 +154,6 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", B/"mix_raw.wav", "-af", "lo
 json.dump({"title": title, "sword": d+.1, "inner": INNER, "hit": hit, "touch": q, "outro": o}, open(B/"cues.json", "w"))
 r = lambda a, b: 20*np.log10(np.sqrt((mix[int(a*SR):int(b*SR)]**2).mean())+1e-9)
 print("peak", pk, {k: round(v, 2) for k, v in json.load(open(B/"cues.json")).items()}); print("dB", [round(r(t, t+5), 1) for t in range(0, int(T["total"])-5, 5)])
-v_ = np.sqrt((vo[vo != 0]**2).mean()); bg = (music*.95*(1-.66*g)[:, None]+sfx*.9*(1-.66*g)[:, None])
+v_ = np.sqrt((vo[vo != 0]**2).mean()); bg = bed
 for l in T["lines"]:
     a_, b_ = int(l["start"]*SR), int((l["start"]+l["dur"])*SR); print(l["id"], "voice-bg dB", round(20*np.log10(np.sqrt((vo[a_:b_]**2).mean())/np.sqrt((bg[a_:b_]**2).mean()*1)), 1), end=" | ")

@@ -4,35 +4,42 @@
   1024,
   576
  ],
- "ref_px": 320,
+ "ref_px": 352,
  "images": {
   "chief": {
    "ref": 1,
+   "refs": [
+    "o_chief"
+   ],
    "size": [
     704,
     704
    ],
-   "p": "Head and chest portrait, facing camera, dark smoky grey background. A powerful dignified old Chinese man with broad shoulders, long loose centre-parted grey-white hair falling over his shoulders, strong weathered face with realistic wrinkles, stern calm eyes, grey eyebrows, moustache and medium-length grey-white beard, wearing an dark brown rough robe open at the chest, a thick grey-brown fur mantle on the shoulders, silver interlaced scroll collar piece, a dark brown sash with gold scroll embroidery, faint warm golden rim light."
+   "p": "Waist-up portrait of the same old man as in the reference image, facing camera, exactly the same face, same long loose centre-parted grey-white hair and short white beard, same brown shaggy fur mantle, same black and silver ornamental collar necklace, same grey-olive robe open at the chest, natural colors, plain dark smoky grey background, both arms hang down out of frame."
   },
   "pre": {
    "ref": 1,
+   "refs": [
+    "o_pre"
+   ],
    "size": [
     704,
     704
    ],
-   "p": "Waist-up portrait, facing camera, dark smoky grey background. A handsome stern Chinese man in his late thirties, black hair half tied up in a topknot with messy loose strands falling beside his jaw, strong straight black eyebrows, intense dark eyes, thin moustache and small pointed goatee, angular realistic face, wearing a layered silver-grey robe with embossed swirling cloud patterns on the shoulders, crossed dark inner collars and a wide black sash."
+   "p": "Waist-up color portrait of the same man as in the reference image, facing camera, exactly the same face, same black hair tied back with loose messy strands beside his jaw, same thin moustache and small pointed goatee, wearing a silver-grey robe with embossed swirling cloud pattern on the shoulders, dark crossed inner collars and black sash, natural skin color, plain dark smoky grey background."
   },
   "pre_rain": {
    "refs": [
     "pre"
    ],
-   "p": "Epic low-angle wide shot: the man from the reference image (black hair half tied in a topknot with loose strands falling beside his jaw, thin moustache, small pointed goatee, silver-grey robe with embossed swirling cloud pattern) stands alone on a faintly glowing surface in a vast deep-blue night void, hundreds of thin bright blue streaks of falling sword-light rain down behind him, cold blue light, mist at his feet."
+   "p": "Epic low-angle wide shot: the man from the reference image (black hair tied back with loose strands beside his jaw, thin moustache, small pointed goatee, silver-grey robe with swirling cloud pattern) stands alone on a faintly glowing surface in a vast deep-blue night void, hundreds of thin bright blue streaks of falling sword-light rain down behind him, cold blue light, mist at his feet."
   },
   "chief_dark": {
    "refs": [
-    "chief"
+    "chief",
+    "o_chair"
    ],
-   "p": "Dark moody medium-wide shot at night inside a dim mud-brick hut: the old man from the reference image (long loose centre-parted grey-white hair, grey-white beard, dark brown robe open at the chest with a fur mantle and silver interlaced scroll collar, dark brown sash panel with gold scroll embroidery), he has no arms and no legs, both sleeves are short, flat and empty, a fur blanket covers the seat, he sits upright in an ancient wooden wheelchair with two big wooden cart wheels and shaggy fur on the armrests, motionless, head slightly lowered, a single oil lamp, deep shadows, dust in the light."
+   "p": "Dark moody medium-wide shot at night inside a dim mud-brick hut: the old man from image 1 (long loose centre-parted grey-white hair, short white beard, brown shaggy fur mantle, black and silver ornamental collar, grey-olive robe) sits upright in the same ancient wooden wheelchair as in image 2, with two big wooden cart wheels and shaggy fur draped over the armrests, a brown cloth with gold scroll embroidery over his lap, no hands and no feet visible, motionless, head slightly lowered, a single oil lamp, deep shadows, dust in the light."
   },
   "title_bg": {
    "p": "Abstract epic background: dark gold and black swirling ink-like clouds and smoke with faint silhouettes of ancient Chinese palaces and mountains at the edges, glowing amber center, embers, large empty space in the middle, no people."
@@ -44,22 +51,23 @@
    "refs": [
     "pre"
    ],
-   "p": "Medium shot, three-quarter view: the man from the reference image (black hair half tied in a topknot with loose strands falling beside his jaw, thin moustache, small pointed goatee, silver-grey robe with embossed swirling cloud pattern) stands at a wooden railing high on a fortress tower looking at the horizon, one hand pressed to his chest in pain, a faint crack of golden light glowing under his robe at the chest, golden dusty dusk, thick amber haze, warm backlight."
+   "p": "Medium shot, three-quarter view: the man from the reference image (black hair tied back with loose strands beside his jaw, thin moustache, small pointed goatee, silver-grey robe with swirling cloud pattern) stands at a wooden railing high on a fortress tower looking at the horizon, one hand pressed to his chest in pain, a faint crack of golden light glowing under his robe at the chest, golden dusty dusk, thick amber haze, warm backlight."
   },
   "army": {
    "p": "Epic wide shot: an endless army of nomad cavalry in dark fur armor with tall banners, giant armored war beasts carrying towers, wooden warships with red sails floating in the sky above them, marching across the grassland, golden dusty dusk, thick amber haze, warm backlight, silhouettes, dust."
   },
   "chief_float": {
    "refs": [
-    "chief"
+    "chief",
+    "o_chair"
    ],
-   "p": "Wide shot, low angle: the old man from the reference image (long loose centre-parted grey-white hair, grey-white beard, dark brown robe open at the chest with a fur mantle and silver interlaced scroll collar, dark brown sash panel with gold scroll embroidery), he has no arms and no legs, both sleeves are short, flat and empty, a fur blanket covers the seat, he sits upright in an ancient wooden wheelchair with two big wooden cart wheels and shaggy fur on the armrests, rolling slowly across a barren battlefield toward the camera, hair and fur moving in the wind, golden dusty dusk, thick amber haze, warm backlight, calm and mysterious."
+   "p": "Wide shot, low angle: the old man from image 1 (long loose centre-parted grey-white hair, short white beard, brown shaggy fur mantle, black and silver ornamental collar, grey-olive robe) sits upright in the same ancient wooden wheelchair as in image 2, with two big wooden cart wheels and shaggy fur draped over the armrests, a brown cloth with gold scroll embroidery over his lap, no hands and no feet visible, rolling slowly across a barren battlefield toward the camera, hair and fur moving in the wind, golden dusty dusk, thick amber haze, warm backlight, calm and mysterious."
   },
   "chief_limbs": {
    "refs": [
     "chief"
    ],
-   "p": "Full body shot, low angle: the old man from the reference image (long loose centre-parted grey-white hair, grey-white beard, dark brown robe open at the chest with a fur mantle and silver interlaced scroll collar, dark brown sash panel with gold scroll embroidery, arms and hands made entirely of glowing translucent golden light energy) rises from an ancient wooden wheelchair and stands upright, both legs and feet below the torn robe are also made entirely of glowing golden light energy, streams of golden light swirl and condense into his limbs, robe billowing, gold sparks, dark stormy background."
+   "p": "Full body shot, low angle: the old man from the reference image (long loose centre-parted grey-white hair, short white beard, brown shaggy fur mantle, black and silver ornamental collar, grey-olive robe, arms and hands made entirely of glowing translucent golden light energy) rises from an ancient wooden wheelchair and stands upright, both legs and feet below the torn robe are also made entirely of glowing golden light energy, streams of golden light swirl and condense into his limbs, robe billowing, gold sparks, dark stormy background."
   },
   "village": {
    "p": "Wide shot at blue night: a tiny remote Chinese village of mud-brick and thatch huts beside a huge dark river, warm firelight in a few windows, old people sitting around a bonfire, enormous broken ancient stone statues looming in the dark wilderness behind, stars, mist."
@@ -71,13 +79,13 @@
    "refs": [
     "chief"
    ],
-   "p": "Close-up portrait of the old man from the reference image (long loose centre-parted grey-white hair, grey-white beard, dark brown robe open at the chest with a fur mantle and silver interlaced scroll collar, dark brown sash panel with gold scroll embroidery, arms and hands made entirely of glowing translucent golden light energy), looking straight ahead with calm piercing eyes, lips slightly open, white hair moving in the wind, golden light from below on his wrinkles, blurred dark dusk background, shallow depth of field."
+   "p": "Close-up portrait of the old man from the reference image (long loose centre-parted grey-white hair, short white beard, brown shaggy fur mantle, black and silver ornamental collar, grey-olive robe, arms and hands made entirely of glowing translucent golden light energy), looking straight ahead with calm piercing eyes, lips slightly open, white hair moving in the wind, golden light from below on his wrinkles, blurred dark dusk background, shallow depth of field."
   },
   "slash": {
    "refs": [
     "chief"
    ],
-   "p": "Dynamic low-angle action shot: the old man from the reference image (long loose centre-parted grey-white hair, grey-white beard, dark brown robe open at the chest with a fur mantle and silver interlaced scroll collar, dark brown sash panel with gold scroll embroidery, arms and hands made entirely of glowing translucent golden light energy) swings a long bronze sword in a wide arc with his glowing golden energy arm, robe and white hair whipping, deep red stormy sky, huge red moon behind him, motion streaks."
+   "p": "Dynamic low-angle action shot: the old man from the reference image (long loose centre-parted grey-white hair, short white beard, brown shaggy fur mantle, black and silver ornamental collar, grey-olive robe, arms and hands made entirely of glowing translucent golden light energy) swings a long bronze sword in a wide arc with his glowing golden energy arm, robe and white hair whipping, deep red stormy sky, huge red moon behind him, motion streaks."
   },
   "blood_sea": {
    "p": "Epic surreal wide shot: a boundless crimson ocean under black and red storm clouds, an enormous detailed blood-red full moon, ancient Chinese wooden warships with dragon-head prows tossed on giant red waves, a tiny lone swordsman standing on the water, dark, high contrast red and black."
@@ -89,26 +97,26 @@
    "refs": [
     "pre"
    ],
-   "p": "Extreme close-up portrait of the man from the reference image (black hair half tied in a topknot with loose strands falling beside his jaw, thin moustache, small pointed goatee, silver-grey robe with embossed swirling cloud pattern), eyes wide with awe, red light reflecting in his eyes and on one side of his face, cold blue light on the other side, loose hair strands in the wind, dark blurred background, shallow depth of field."
+   "p": "Extreme close-up portrait of the man from the reference image (black hair tied back with loose strands beside his jaw, thin moustache, small pointed goatee, silver-grey robe with swirling cloud pattern), eyes wide with awe, red light reflecting in his eyes and on one side of his face, cold blue light on the other side, loose hair strands in the wind, dark blurred background, shallow depth of field."
   },
   "chief_cu2": {
    "refs": [
     "chief"
    ],
-   "p": "Close-up three-quarter portrait of the old man from the reference image (long loose centre-parted grey-white hair, grey-white beard, dark brown robe open at the chest with a fur mantle and silver interlaced scroll collar, dark brown sash panel with gold scroll embroidery, arms and hands made entirely of glowing translucent golden light energy), faint knowing smile, deep wise eyes looking to the right, white hair moving in the wind, grey misty ink-wash mountains blurred behind him, soft golden rim light."
+   "p": "Close-up three-quarter portrait of the old man from the reference image (long loose centre-parted grey-white hair, short white beard, brown shaggy fur mantle, black and silver ornamental collar, grey-olive robe, arms and hands made entirely of glowing translucent golden light energy), faint knowing smile, deep wise eyes looking to the right, white hair moving in the wind, grey misty ink-wash mountains blurred behind him, soft golden rim light."
   },
   "two": {
    "refs": [
     "chief",
     "pre"
    ],
-   "p": "Wide shot on top of an ancient fortress wall: on the left the grey-white haired old man from image 1 (fur mantle, dark brown robe with gold-embroidered sash panel, arms and hands made entirely of glowing translucent golden light energy) and on the right the black-haired man from image 2 (topknot with loose strands, pointed goatee, silver-grey patterned robe with black sash) stand facing each other several steps apart in side profile, robes blowing in the wind, golden dusty dusk, thick amber haze, warm backlight, huge dramatic cloudy sky."
+   "p": "Wide shot on top of an ancient fortress wall: on the left the grey-white haired old man from image 1 (brown fur mantle, grey-olive robe, arms and hands made entirely of glowing translucent golden light energy) and on the right the black-haired man from image 2 (hair tied back with loose strands, pointed goatee, silver-grey patterned robe with black sash) stand facing each other several steps apart in side profile, robes blowing in the wind, golden dusty dusk, thick amber haze, warm backlight, huge dramatic cloudy sky."
   },
   "thrust": {
    "refs": [
     "chief"
    ],
-   "p": "Side view medium shot: the old man from the reference image (long loose centre-parted grey-white hair, grey-white beard, dark brown robe open at the chest with a fur mantle and silver interlaced scroll collar, dark brown sash panel with gold scroll embroidery, arms and hands made entirely of glowing translucent golden light energy) slowly thrusts a long plain bronze sword horizontally to the right, golden energy arm fully extended, a tiny bright star of light at the sword tip, dust frozen in the air, dark quiet background."
+   "p": "Side view medium shot: the old man from the reference image (long loose centre-parted grey-white hair, short white beard, brown shaggy fur mantle, black and silver ornamental collar, grey-olive robe, arms and hands made entirely of glowing translucent golden light energy) slowly thrusts a long plain bronze sword horizontally to the right, golden energy arm fully extended, a tiny bright star of light at the sword tip, dust frozen in the air, dark quiet background."
   },
   "worlds": {
    "p": "Surreal split-world wide shot: the left half is a grey-white Chinese ink-wash painting landscape of misty mountains, the right half is a deep-blue starry night with thin falling streaks of blue light; two colossal sword blades form a narrow horizontal bridge meeting tip to tip in the center; a tiny figure in a black coat with golden glow stands on the left blade, a tiny figure in a pale robe stands on the right blade."
@@ -120,13 +128,13 @@
    "refs": [
     "chief"
    ],
-   "p": "Epic vertical-scale vision: a colossal translucent golden spirit giant made of glowing molten light with flowing hair, a tiara and scroll-patterned armor towers in the golden mist, arms spread, above misty grey ink-wash mountains; far below in front of it, small, stands the grey-white haired old man from the reference image in his fur mantle and dark brown robe, seen from the front."
+   "p": "Epic low-angle vision: a colossal translucent golden spirit giant made of glowing molten light, with long flowing hair, a tiara and scroll-patterned armor, towers in golden mist behind the old man from the reference image, who stands small in the foreground in his brown fur mantle and grey-olive robe, seen from the front, misty grey ink-wash mountains on both sides."
   },
   "pre_mono": {
    "refs": [
     "pre"
    ],
-   "p": "Black and white close-up portrait, monochrome: the man from the reference image (black hair half tied in a topknot with loose strands falling beside his jaw, thin moustache, small pointed goatee, silver-grey robe with embossed swirling cloud pattern), head slightly lowered, intense determined eyes staring into the camera from under his brows, grey misty ink-wash background, dramatic side light, high contrast."
+   "p": "Black and white close-up portrait, monochrome: the man from the reference image (black hair tied back with loose strands beside his jaw, thin moustache, small pointed goatee, silver-grey robe with swirling cloud pattern), head slightly lowered, intense determined eyes staring into the camera from under his brows, grey misty ink-wash background, dramatic side light, high contrast."
   },
   "farmer": {
    "p": "Warm golden morning haze: an ancient Chinese farmer in a straw hat ploughs a flooded rice field with a water buffalo, misty mountains behind, sunlight sparkling on water, tender and cinematic."
@@ -141,7 +149,7 @@
    "refs": [
     "pre"
    ],
-   "p": "Medium-wide shot: the man from the reference image (black hair half tied in a topknot with loose strands falling beside his jaw, thin moustache, small pointed goatee, silver-grey robe with embossed swirling cloud pattern) stands still in a lively ancient Chinese village street at dusk among villagers, farmers and children with warm lanterns, looking at them with gentle moved eyes, golden haze."
+   "p": "Medium-wide shot: the man from the reference image (black hair tied back with loose strands beside his jaw, thin moustache, small pointed goatee, silver-grey robe with swirling cloud pattern) stands still in a lively ancient Chinese village street at dusk among villagers, farmers and children with warm lanterns, looking at them with gentle moved eyes, golden haze."
   },
   "draw": {
    "p": "Extreme close-up: a man's hands in silver-grey patterned sleeves slowly draw a shining straight sword from a dark wooden scabbard, brilliant blue-white light bursts from the blade, dark background, sparks."
@@ -153,7 +161,7 @@
    "refs": [
     "pre"
    ],
-   "p": "Front view, symmetrical medium shot: the man from the reference image (black hair half tied in a topknot with loose strands falling beside his jaw, thin moustache, small pointed goatee, silver-grey robe with embossed swirling cloud pattern) stands with eyes closed, calm, holding one simple radiant white sword vertically in front of his face with both hands, soft blue and golden light flowing around him, dark background, divine quiet."
+   "p": "Front view, symmetrical medium shot: the man from the reference image (black hair tied back with loose strands beside his jaw, thin moustache, small pointed goatee, silver-grey robe with swirling cloud pattern) stands with eyes closed, calm, holding one simple radiant white sword vertically in front of his face with both hands, soft blue and golden light flowing around him, dark background, divine quiet."
   },
   "tips": {
    "p": "Macro close-up side view: the sharp tips of two long straight swords meet exactly point to point in the center of the frame, the sword from the left is ancient bronze with golden glow, the sword from the right is bright steel with blue glow, a tiny brilliant spark between them, dark blurred background, stillness."
@@ -169,22 +177,36 @@
     "chief",
     "pre"
    ],
-   "p": "Side view wide shot on a windy grassland at sunrise: on the right the black-haired man from image 2 (topknot with loose strands, pointed goatee, silver-grey patterned robe with black sash) bows deeply at the waist with both hands clasped together in respect, on the left the grey-white haired old man from image 1 (fur mantle, dark brown robe with gold-embroidered sash panel, arms and hands made entirely of glowing translucent golden light energy) stands upright facing him, golden mist, soft sun behind."
+   "p": "Side view wide shot on a windy grassland at sunrise: on the right the black-haired man from image 2 (hair tied back with loose strands, pointed goatee, silver-grey patterned robe with black sash) bows deeply at the waist with both hands clasped together in respect, on the left the grey-white haired old man from image 1 (brown fur mantle, grey-olive robe, arms and hands made entirely of glowing translucent golden light energy) stands upright facing him, golden mist, soft sun behind."
   },
   "chief_smile": {
    "refs": [
     "chief"
    ],
-   "p": "Close-up portrait of the old man from the reference image (long loose centre-parted grey-white hair, grey-white beard, dark brown robe open at the chest with a fur mantle and silver interlaced scroll collar, dark brown sash panel with gold scroll embroidery, arms and hands made entirely of glowing translucent golden light energy), a warm gentle smile, kind crinkled eyes, golden sunrise light on his weathered face, soft blurred grassland background, shallow depth of field."
+   "p": "Close-up portrait of the old man from the reference image (long loose centre-parted grey-white hair, short white beard, brown shaggy fur mantle, black and silver ornamental collar, grey-olive robe, arms and hands made entirely of glowing translucent golden light energy), a warm gentle smile, kind crinkled eyes, golden sunrise light on his weathered face, soft blurred grassland background, shallow depth of field."
   },
   "leave": {
-   "p": "Wide shot from behind at sunrise: an old man with long loose grey-white hair, a fur mantle on his shoulders and an dark brown robe walks away alone through golden grassland toward the sun, his legs made of glowing golden light are dissolving into sparks drifting in the wind, long shadows, poetic."
+   "p": "Wide shot from behind at sunrise: an old man with long loose grey-white hair, a brown fur mantle and a grey-olive robe walks away alone through golden grassland toward the sun, his legs made of glowing golden light are dissolving into sparks drifting in the wind, long shadows, poetic."
   },
   "pre_watch": {
    "refs": [
     "pre"
    ],
-   "p": "Medium shot from behind three-quarter: the man from the reference image (black hair half tied in a topknot with loose strands falling beside his jaw, thin moustache, small pointed goatee, silver-grey robe with embossed swirling cloud pattern) stands on golden grassland at sunrise holding a sword at his side, calm peaceful face, watching a tiny distant figure disappear at the horizon, robe in the wind."
+   "p": "Medium shot from behind three-quarter: the man from the reference image (black hair tied back with loose strands beside his jaw, thin moustache, small pointed goatee, silver-grey robe with swirling cloud pattern) stands on golden grassland at sunrise holding a sword at his side, calm peaceful face, watching a tiny distant figure disappear at the horizon, robe in the wind."
+  },
+  "chief_dark_fix": {
+   "edit": 1,
+   "refs": [
+    "edit:chief_dark"
+   ],
+   "p": "Edit the image: remove the old man's hands and bare feet completely. Both sleeves end empty and limp, lying flat on the fur armrests with no hands. The robe hem hangs down empty to the floor with no feet and no legs visible. Keep the same face, hair, clothes, wheelchair, lamp, room and lighting unchanged."
+  },
+  "chief_float_fix": {
+   "edit": 1,
+   "refs": [
+    "edit:chief_float"
+   ],
+   "p": "Edit the image: remove the old man's feet and boots under the chair, the robe hem hangs empty above the ground with only dusty air beneath it. Keep the same face, hair, clothes, wheelchair, landscape and lighting unchanged."
   }
  }
 }

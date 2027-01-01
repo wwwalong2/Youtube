@@ -19,38 +19,47 @@ GOLD, CYAN, RED, WHITE = (120, 200, 255), (255, 225, 130), (60, 50, 255), (255, 
 def shots():
     s = []
     def add(t, img, z=(1.04, 1.12), c=((.5, .5), (.5, .5)), par=26, fx=(), cut=.5): s.append(dict(t=t, img=img, z=z, c=c, par=par, fx=fx, cut=cut))
-    w4 = [st("f4")+next((w[0] for w in LN["f4"]["words"] if w[2].lower().startswith(k)), d) for k, d in (("đưa", 1.3), ("đứa", 2.3))]
-    add(0, "pre_rain", (1.16, 1.03), ((.5, .6), (.5, .5)), fx=("bluerain", "mote_c"), cut=.8)
-    add(st("h2")-.35, "chief_dark", (1.03, 1.14), fx=("dust",))
+    def clip(t, name, r=(0, 1), fx=(), cut=.35): s.append(dict(t=t, img=name, clip=r, z=(1, 1), c=((.5, .5), (.5, .5)), par=0, fx=fx, cut=cut))   # r: phần đầu-cuối đoạn trailer
+    w4 = [st("f4")+next((w[0] for w in LN["f4"]["words"] if w[2].lower().startswith(k)), d) for k, d in (("đưa", 1.3), ("đứa", 2.3), ("không", 3.9))]
+    h2, b3, c3, f2 = st("h2"), st("b3"), st("c3"), st("f2")
+    clip(0, "rain", cut=.8)
+    clip(st("h1")+2.75, "face", (.15, 1))
+    clip(h2-.35, "chief", (0, .8))
+    add(h2+2.6, "chief_dark", (1.03, 1.12), fx=("dust",))
     add(CUE["title"]-.05, "title_bg", (1.02, 1.10), fx=("fog", "ember", "title"), cut=.12)
-    add(st("a1")-.6, "tower_wide", (1.02, 1.11), ((.5, .55), (.5, .45)), fx=("fog", "dust"), cut=.9)
+    clip(st("a1")-.6, "fort", cut=.9)
     add(st("a1")+3.0, "pre_tower", (1.12, 1.04), fx=("dust", "name_pre"))
-    add(st("a2")-.3, "army", (1.04, 1.13), ((.42, .5), (.58, .5)), 34, ("fog", "ember"))
-    add(st("b1")-.4, "chief_float", (1.13, 1.03), fx=("fog", "dust"))
+    clip(st("a2")-.3, "army")
+    add(st("b1")-.4, "chief_float", (1.02, 1.15), fx=("fog", "dust"))
     add(st("b2")-.2, "chief_limbs", (1.03, 1.14), fx=("mote_g", "pulse", "swirl"))
-    add(st("b3")-.1, "village", (1.03, 1.10), ((.45, .5), (.55, .5)), fx=("fog", "firefly"))
-    add(st("b3")+3.6, "sword_god", (1.14, 1.02), ((.5, .6), (.5, .5)), 36, fx=("fog", "mote_g"))
+    add(b3-.1, "village", (1.03, 1.10), ((.45, .5), (.55, .5)), fx=("fog", "firefly"))
+    clip(b3+3.6, "ink", cut=.6)
     add(st("c1")-.3, "chief_cu", (1.03, 1.12), par=20, fx=("mote_g", "name_chief"))
-    add(CUE["sword"]-.55, "slash", (1.02, 1.08), fx=("slash", "ember", "shake0"), cut=.1)
-    add(st("c3")-.5, "blood_sea", (1.14, 1.02), ((.5, .6), (.5, .45)), 40, ("sword_rain", "ember", "shake1"), .25)
-    add(st("c3")+4.0, "blood_sea2", (1.02, 1.12), fx=("sword_rain", "ember"))
+    add(CUE["sword"]-.55, "slash", (1.02, 1.06), fx=("slash", "ember", "shake0"), cut=.1)
+    clip(CUE["sword"]+.85, "charge", cut=.12)
+    clip(CUE["sword"]+1.75, "moon", cut=.12)
+    clip(c3-.3, "archer", cut=.25)
+    add(c3+4.0, "blood_sea2", (1.02, 1.12), fx=("sword_rain", "ember"))
     add(st("d1")-.3, "pre_cu", (1.03, 1.09), par=18, fx=("ember",), cut=.3)
     add(st("d2")-.3, "chief_cu2", (1.03, 1.08), par=18, fx=("mote_g",), cut=.3)
     add(st("d3")-.3, "pre_cu", (1.13, 1.20), ((.5, .45), (.5, .42)), 18, ("ember",), .3)
     add(st("d4")-.5, "two", (1.03, 1.10), fx=("fog", "dust"))
     add(st("d6")-.3, "chief_cu2", (1.10, 1.20), ((.5, .46), (.5, .43)), 18, ("mote_g",), .3)
     add(st("e1")-.3, "thrust", (1.02, 1.14), fx=("dust", "tipglow"), cut=.6)
-    add(CUE["inner"]-.15, "worlds", (1.20, 1.03), ((.5, .5), (.5, .5)), 20, ("bluerain_r", "flash_in", "mote_g"), .25)
-    add(st("f1")+3.7, "inner", (1.03, 1.12), fx=("mote_w",), cut=.9)
-    add(st("f2")-.4, "inner_chief", (1.03, 1.11), fx=("fog", "mote_g"), cut=.9)
-    add(st("f3")-.5, "pre_mono", (1.03, 1.11), par=16, fx=("mote_w",), cut=.4)
-    add(st("f4")-.35, "farmer", (1.03, 1.10), ((.45, .5), (.55, .5)), fx=("mote_g",), cut=.6)
-    add(w4[0]-.25, "ferry", (1.10, 1.03), ((.55, .5), (.45, .5)), fx=("fog", "mote_g"), cut=.5)
-    add(w4[1]-.25, "reading", (1.03, 1.12), fx=("firefly",), cut=.5)
-    add(st("f5")-.4, "people", (1.12, 1.03), fx=("firefly", "mote_g"), cut=.8)
+    clip(CUE["inner"]-.15, "bridge", fx=("flash_in",), cut=.25)
+    clip(st("f1")+3.5, "ring", cut=.7)
+    add(f2-.4, "inner_chief", (1.03, 1.11), fx=("fog", "mote_g"), cut=.7)
+    add(f2+2.5, "poster", (1.02, 1.12), ((.5, .5), (.5, .42)), 10, ("mote_g", "pulse"), .7)
+    clip(st("f3")-.5, "face", (0, 1), cut=.3)
+    add(st("f4")-.35, "farmer", (1.03, 1.10), ((.45, .5), (.55, .5)), fx=("mote_g",), cut=.5)
+    add(w4[0]-.25, "ferry", (1.10, 1.03), ((.55, .5), (.45, .5)), fx=("fog", "mote_g"), cut=.4)
+    add(w4[1]-.25, "reading", (1.03, 1.12), fx=("firefly",), cut=.4)
+    clip(w4[2]-.2, "god", cut=.4)
+    add(st("f5")-.3, "people", (1.12, 1.03), fx=("firefly", "mote_g"), cut=.6)
     add(st("f6")-.4, "draw", (1.03, 1.12), fx=("mote_c", "tipglow"), cut=.5)
     add(st("g1")-.4, "swords", (1.02, 1.16), par=44, fx=("sword_in", "mote_c"), cut=.4)
-    add(st("g2")-.2, "one_sword", (1.03, 1.16), fx=("mote_c", "pulse", "sword_in"), cut=.5)
+    clip(st("g2")-.2, "ring2", cut=.4)
+    add(st("g2")+2.1, "one_sword", (1.03, 1.14), fx=("mote_c", "pulse", "sword_in"), cut=.5)
     add(CUE["touch"]-.3, "tips", (1.02, 1.10), par=16, fx=("tipglow", "mote_w"), cut=.3)
     add(CUE["hit"], "burst", (1.16, 1.03), par=40, fx=("flash_hit", "ring", "mote_g", "shake0"), cut=.02)
     add(CUE["hit"]+2.1, "dao", (1.03, 1.10), fx=("mote_g", "ring2", "dao"), cut=.6)
@@ -77,6 +86,26 @@ def plate(name):
     hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV).astype(np.float32)/255                   # vùng sáng rực: cho thở sáng
     m = np.clip((hsv[..., 2]-.72)*4, 0, 1)*np.clip(hsv[..., 1]*1.6+.15, 0, 1); gl = cv2.GaussianBlur(cv2.resize(im*m[..., None]/255., (PW//4, PH//4)), (0, 0), 7).astype(np.float32)
     return im, d, gl
+CLIPS = pathlib.Path(os.environ.get("CLIPS", B/"clip"))
+@functools.lru_cache(4)
+def clip_frame(name, i): return cv2.imread(str(CLIPS/name/f"{i:04d}.jpg"))
+@functools.lru_cache(4)
+def clip_len(name): return len(list((CLIPS/name).glob("*.jpg")))
+DIS = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+@functools.lru_cache(2)
+def clip_flow(name, i):
+    a, b = [cv2.cvtColor(cv2.resize(clip_frame(name, k), (576, 324), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for k in (i, i+1)]; d = float(np.abs(a.astype(np.int16)-b).mean())
+    return (DIS.calc(a, b, None), DIS.calc(b, a, None)) if d < 34 else None                 # khác quá nhiều: cắt cảnh, không nội suy
+GY, GX = np.mgrid[0:648, 0:1152].astype(np.float32)
+def clip_at(S, u):
+    n = clip_len(S["img"]); a, b = S["clip"]; x = (a+(b-a)*u)*(n-1); i = min(int(x), n-2); k = x-i; A, C = clip_frame(S["img"], i), clip_frame(S["img"], i+1); fl = clip_flow(S["img"], i) if .02 < k < .98 else None
+    if fl is None: f = A if k < .5 else C
+    else:
+        up = lambda q: cv2.resize(q, (1152, 648), interpolation=cv2.INTER_LINEAR)*2; f0, f1 = up(fl[0]), up(fl[1])
+        wa = cv2.remap(A, GX-f0[..., 0]*k, GY-f0[..., 1]*k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); wb = cv2.remap(C, GX-f1[..., 0]*(1-k), GY-f1[..., 1]*(1-k), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); f = cv2.addWeighted(wa, 1-k, wb, k, 0)
+        for y0, y1, x0, x1 in ((24, 84, 996, 1120), (562, 636, 990, 1140)): f[y0:y1, x0:x1] = A[y0:y1, x0:x1]   # logo đứng yên
+    f = cv2.resize(f, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32); g = np.exp(-((np.arange(H)-988)/62.)**2)[:, None, None]*.42; return f*(1-g*CH_X)
+CH_X = np.exp(-((np.arange(W)-W/2)/470.)**4).astype(np.float32)[None, :, None]
 def _noise(seed, w, h, oct=5):
     r = np.random.default_rng(seed); o = np.zeros((h, w), np.float32)
     for k in range(oct):
@@ -168,6 +197,8 @@ TIP = {"thrust": (.5, .5), "tips": (.5, .5), "draw": (.5, .5)}
 if (ROOT/"tips.json").exists(): TIP.update({k: tuple(v) for k, v in json.loads((ROOT/"tips.json").read_text()).items()})
 
 def shot_frame(S, t):
+    if "clip" in S:
+        add, flash, _ = effects(S, t, 0); u = min(1, max(0, (t-S["t"]+S["cut"]/2)/max(.1, S["end"]-S["t"]+S["cut"]/2))); f = clip_at(S, u); return (f+cv2.resize(add, (W, H))*255 if S["fx"] else f), flash
     im, d, gl = plate(S["img"]); D = max(.1, S["end"]-S["t"]); u = min(1, max(0, (t-S["t"])/D)); e = u+.06*math.sin(u*math.pi*2-math.pi/2)*0
     add, flash, (sx, sy) = effects(S, t, u); z = S["z"][0]+(S["z"][1]-S["z"][0])*e; cx = S["c"][0][0]+(S["c"][1][0]-S["c"][0][0])*e; cy = S["c"][0][1]+(S["c"][1][1]-S["c"][0][1])*e
     vw, vh = W/z, H/z                                              # cửa sổ nhìn trên ảnh gốc
@@ -220,14 +251,20 @@ def special(k):
     if k == "name_pre": return text_layer([(150, 742, "ls", "Giang Bạch Khuê", C(96), (165, 222, 255), 2), (156, 806, "ls", "Duyên Khang quốc sư", Be(36), (255, 255, 255), 2)], 14)
     if k == "name_chief": return text_layer([(150, 742, "ls", "Tô Mạc Già", C(96), (255, 220, 140), 2), (156, 806, "ls", "Trưởng thôn Tàn Lão Thôn", Be(36), (255, 255, 255), 2)], 14)
     if k == "dao": return text_layer([(W//2, 470, "mm", "道", Ma(620), (255, 246, 220), 0)], 42, (90, 190, 255), 1.5)
-    if k == "end": return text_layer([(W//2, 330, "mm", "“Một chút còn thiếu”", C(132), (255, 240, 205), 3), (W//2, 470, "mm", "Viết câu trả lời của bạn dưới phần bình luận", Be(46), (255, 255, 255), 2), (W//2, 690, "mm", "Phim ngắn phi thương mại do người hâm mộ thực hiện", Lo(34), (225, 210, 180), 2), (W//2, 742, "mm", "Phỏng theo tiểu thuyết Mục Thần Ký của tác giả Trạch Trư  ·  Lời thoại chuyển thể", Lo(34), (225, 210, 180), 2)], 22, (16, 8, 6), 1.8)
+    if k == "end": return text_layer([(W//2, 330, "mm", "“Một chút còn thiếu”", C(132), (255, 240, 205), 3), (W//2, 470, "mm", "Viết câu trả lời của bạn dưới phần bình luận", Be(46), (255, 255, 255), 2), (W//2, 690, "mm", "Phim ngắn phi thương mại do người hâm mộ thực hiện  ·  Hình gốc: trailer Mục Thần Ký © Bilibili", Lo(34), (225, 210, 180), 2), (W//2, 742, "mm", "Phỏng theo tiểu thuyết của tác giả Trạch Trư  ·  Lời thoại chuyển thể  ·  Cảnh bổ sung vẽ bằng AI", Lo(34), (225, 210, 180), 2)], 22, (16, 8, 6), 1.8)
 fade = lambda t, a, b, i=.5, o=.5: smooth((t-a)/i)*smooth((b-t)/o)
 
+@functools.lru_cache(1)
+def _credit():
+    im = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(im); d.rounded_rectangle((92, 124, 520, 212), 14, fill=(14, 13, 16, 255)); d.text((306, 153), "Trailer Mục Thần Ký", font=font("BeVietnamPro-SemiBold.ttf", 29), fill=(240, 226, 196, 255), anchor="mm"); d.text((306, 188), "© Bilibili", font=font("BeVietnamPro-SemiBold.ttf", 23), fill=(190, 186, 180, 255), anchor="mm")
+    a = np.asarray(im).astype(np.float32)[116:220, 84:528]; return a[..., 2::-1].copy(), a[..., 3:]/255
+def credit(f, a): c, al = _credit(); r = f[116:220, 84:528]; r[:] = r*(1-al*a)+c*al*a
 def frame(n):
     t = n/FPS; i = max(k for k, s in enumerate(SH) if t >= s["t"]-s["cut"]/2 or k == 0); S = SH[i]; f, flash = shot_frame(S, t)
     if i and t < S["t"]+S["cut"]/2: k = smooth((t-S["t"]+S["cut"]/2)/S["cut"]); f0, fl0 = shot_frame(SH[i-1], t); f = f0*(1-k)+f*k; flash = max(flash, fl0*(1-k))
     lum = f.mean(2, keepdims=True); f = (lum+(f-lum)*1.06)*VIG; f = np.clip(f, 0, 400); f = np.where(f > 205, 205+50*np.tanh((f-205)/70), f)   # giữ chi tiết vùng sáng
     if flash > .01: f = f+(FLASH-f)*min(1, flash)
+    if "clip" in S or (i and "clip" in SH[i-1] and t < S["t"]+S["cut"]/2): credit(f, 1. if "clip" in S and not (i and "clip" not in SH[i-1]) else (smooth((t-S["t"]+S["cut"]/2)/S["cut"]*2) if "clip" in S else 1-smooth(((t-S["t"]+S["cut"]/2)/S["cut"]-.5)*2)))
     T = CUE["title"]; a = fade(t, T, st("a1")-.9, .35, .6)
     if "title" in S["fx"] or a > 0: blend(f, special("title"), a) if a > .003 else None
     for nm in ("name_pre", "name_chief"):
