@@ -1,0 +1,29 @@
+TIÊU ĐỀ YOUTUBE
+Hồ Sơ Thi Công Khỏi Chép Tay: Nạp Mẫu Excel Của Chủ Đầu Tư, App Tự Điền
+
+MÔ TẢ YOUTUBE
+Chủ đầu tư đưa mẫu Excel, bắt điền đúng y mẫu? Tui làm app Quản Lý Dự Án để khỏi ngồi chép từng ô.
+
+Cách dùng, 4 bước:
+1. Mở mục Hồ sơ trình thi công.
+2. Chọn Ráp theo mẫu chủ đầu tư.
+3. Nạp file mẫu (.xls, .xlsx hoặc .xlsm).
+4. Bấm Ráp và xuất Excel.
+
+App tự làm 5 việc:
+1. Tự nhận bảng khối lượng, vật tư, nhân lực, máy móc, tiến độ có sẵn trong mẫu rồi điền vô. Thiếu dòng thì tự thêm, tổng cộng chạy theo.
+2. Bảng tiến độ có cột tuần hoặc cột ngày thì tô thanh tiến độ, thiếu cột thì nối thêm.
+3. Phiếu trình mẫu: mỗi vật tư ra một sheet.
+4. Bản vẽ: mỗi tờ A3 in đúng một trang.
+5. Phần nào mẫu không có chỗ thì để thành sheet mới ở cuối file. Muốn đặt chỗ khác thì chọn lại ở phần Đưa vào hồ sơ.
+
+Mẫu Word thì vẫn ra Word như thường. Nhớ mở file coi lại một lượt rồi hãy gửi đi nha.
+
+Hình trong video là hình vẽ minh hoạ, số liệu là số ví dụ.
+
+Follow để xem thêm nhiều hướng dẫn nữa!
+#hosothicong #xaydung #excel #quanlyduan #nhathau #huongdan #shorts
+
+CAPTION TIKTOK
+Chủ đầu tư đưa mẫu Excel bắt điền đúng y mẫu 😮‍💨 Nạp mẫu vô, bấm 1 nút, app tự điền. Lưu lại 4 bước này nha!
+#hosothicong #xaydung #excel #nhathau #quanlyduan #huongdan
