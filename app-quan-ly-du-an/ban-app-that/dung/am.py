@@ -24,7 +24,7 @@ shk=hp(nz[:int(.07*SR)],6000)*np.exp(-T(.07)*60); t=T(.16);kick=np.sin(2*np.pi*(
 m=np.zeros(N);B=60/112;bar=4*B
 CH=[[(48,[60,64,67,71]),(45,[60,64,67,69]),(41,[60,65,69,72]),(43,[59,62,67,71])],[(45,[60,64,69,72]),(41,[60,65,69,72]),(48,[60,64,67,72]),(43,[59,62,67,74])],[(50,[62,65,69,72]),(43,[59,65,67,71]),(48,[60,64,67,71]),(45,[61,64,67,69])]]
 PT=[[0,2,1,3,2,1,3,2],[0,-1,2,3,-1,1,2,-1],[3,2,-1,1,0,-1,1,2],[0,1,2,-1,3,-1,2,1]]
-st=[L[i]['start']-.15 for i in (0,1,3,5,6,8,10,12,13,15,17)]
+st=[L[i]['start']-.15 for i in (0,1,3,5,6,8,10,12,14,15,17,19)]
 k=0;t0=1.1-bar*.0
 while t0<DUR-2.2:
     s=max([i for i,x in enumerate(st) if x<=t0+.2] or [0]);ch=CH[s%3][k%4];pt=PT[(s+k//4)%4]
@@ -54,12 +54,12 @@ def go(a,d,n):  # gõ phím
 P=lambda t,f=520,g=.17: put(fx,t,pop(f),g); W=lambda t,g=.16: put(fx,t,whoosh(),g); K=lambda t,a=84,g=.085: put(fx,t,ding(a),g); S=lambda t,g=.3: put(fx,t,stamp(),g); X=lambda t,g=.12: put(fx,t,sai(),g)
 def cham(t): put(fx,t,pop(900,.06),.13)
 a=lambda i:L[i]['start']-.1
-for i in (1,2,3,4,5,6,7,8,10,11,12,13,15,16,17): W(a(i)-.05)
+for i in (1,2,3,4,5,6,7,8,10,11,12,13,14,15,17,18,19): W(a(i)-.05)
 K(.06,79)
 def quet(t,d,g): # tia quét: tiếng trượt cao dần
     x=T(d);put(fx,t,np.sin(2*np.pi*(260*x+230*x*x/d))*np.sin(np.pi*x/d)**.6*(.7+.3*np.sin(2*np.pi*17*x)),g)
 def keng(t,g=.12): x=T(.3);put(fx,t,sum(np.sin(2*np.pi*f*x)*np.exp(-x*k) for f,k in ((1230,16),(1890,22),(2750,30)))*np.minimum(1,x/.001),g)
-TEN='mo that vao doc kq day luu m3d tu mat tu3d rieng bp rap bay excel vang het'.split();Q=lambda k,j=0:c(TEN.index(k),j);A=lambda k:a(TEN.index(k))
+TEN='mo that vao doc kq day luu m3d tu mat tu3d rieng bp tdo rai rap bay excel vang het'.split();Q=lambda k,j=0:c(TEN.index(k),j);A=lambda k:a(TEN.index(k))
 def bam(t): put(fx,t,tick(),.9);put(fx,t+.012,pop(1150,.05),.16);put(fx,t+.09,tick(),.45)
 # mở: quăng bản vẽ, camera bung, khối lượng
 W(Q('mo')+.1,.24);S(Q('mo')+.9,.2);z=Q('mo',1)+.28
@@ -99,9 +99,17 @@ S(x+.32,.38);K(x+.34,88,.11);K(x+.44,91,.06)
 for k in (0,2,3): W(Q('excel',k)-.12,.12);P(Q('excel',k),500+k*70,.16);put(fx,Q('excel',k),giay(),.1)
 P(Q('excel',2)+.75,600,.16)
 W(A('vang')+.1,.14);P(Q('vang')+.32,420,.18);S(Q('vang',2)+.68,.28);K(Q('vang',2)+.72,88,.1)
-S(A('het')+.36,.3);P(Q('het',1)-.05,560);P(Q('het',1)+.3,420)
-for i in range(6): P(A('het')+.5+i*.507,240,.1)
-bam(Q('het',2)+.95);K(Q('het',2)+1,88,.1)
+S(A('het')+.36,.3);S(A('het')+.5,.3);q=Q('het',1)-.05;P(Q('het'),520,.16);W(q,.22);S(q+.06,.24);K(q+.3,84,.1);K(q+.42,88,.1);K(q+.54,91,.07)
+for i in range(7): P(A('het')+.5+i*.507,240,.09)
+# tiến độ
+P(A('tdo')+.75,600,.12);bam(Q('tdo',2)+.1);P(Q('tdo',2)+.38,460,.16)
+for i in range(12): put(fx,Q('tdo',2)+.52+i*.055,tick(),.35)
+K(Q('tdo',2)+1.2,86,.09)
+k=Q('rai',1)-.15;n=[4,8,10,6,10,7]
+for i in range(6):
+    for j in range(0,n[i],2): P(k+i*.3+j*.035+.38,380+i*55+j*14,.085)
+    S(k+i*.3+.42,.1)
+K(k+2.2,88,.11);K(k+2.3,91,.06)
 # ---- giọng đọc
 V=rd(['-i','voice.wav']);V=np.pad(V,(0,max(0,N-len(V))))[:N]
 rms=lambda x:np.sqrt((x[np.abs(x)>.01]**2).mean());V*=.14/rms(V)
