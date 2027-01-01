@@ -40,7 +40,7 @@
    "id": "b2",
    "shot": "limbs",
    "who": "nar",
-   "text": "Ông khẽ nhắm mắt. Nguyên khí vàng kim tràn ra, ngưng thành đôi chân, rồi ngưng thành đôi tay.",
+   "text": "Ông khẽ nhắm mắt. Nguyên khí vàng kim tràn ra, ngưng thành đôi tay, rồi ngưng thành đôi chân. Và ông đứng dậy.",
    "gap": 0.5
   },
   {
@@ -49,6 +49,13 @@
    "who": "nar",
    "text": "Ở Tàn Lão Thôn, người ta chỉ gọi ông là trưởng thôn. Nhưng nhiều năm về trước, thiên hạ gọi ông là: Kiếm Thần.",
    "gap": 0.9
+  },
+  {
+   "id": "b4",
+   "shot": "limbs",
+   "who": "nar",
+   "text": "Tô Mặc Già năm ấy, một người, một kiếm, bước ra từ biển máu.",
+   "gap": 0.5
   },
   {
    "id": "c1",
