@@ -1,0 +1,5 @@
+__pycache__/
+# khung hình và video nháp, dựng lại được từ mã nguồn
+frames/
+nhap/
+**/output/nhap.mp4
