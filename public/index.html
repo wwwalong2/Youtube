@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tứ Quốc Tranh Hùng</title>
+<meta name="claude:search" content="Game xây dựng đế chế cho TikTok LIVE, dạng dọc 9:16. Bốn nước Đại Việt, La Mã, Ai Cập, Viking tranh đất trên bản đồ lục giác 3D; người xem bình luận số, thả tim, tặng quà để vào nước, xây thành và gọi quân. Có bảng điều khiển để chủ phòng chạy thử. Chiến thuật nhiều người chơi, kiểu game dựng nước.">
+<link rel="stylesheet" href="./css/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
+</head>
+<body>
+<main id="wrap"><div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="labels"></div>
+
+  <header id="score">
+    <div class="wing" id="wingL"></div>
+    <div id="drum"><canvas id="drumc" width="420" height="420"></canvas><b id="clock">0:20</b></div>
+    <div class="wing" id="wingR"></div>
+  </header>
+  <div id="land"></div>
+  <div id="goal"><i></i><span></span></div>
+
+  <div id="notice"></div>
+  <div id="banner"></div>
+  <div id="feed"></div>
+
+  <div id="tip"></div>
+  <section id="gifts"></section>
+  <section id="board"></section>
+
+  <div id="title"><h1>Tứ Quốc<br>Tranh Hùng</h1><p>Gõ số để chọn nước của bạn</p></div>
+  <section id="win"></section>
+  <div id="safe"><span>TikTok che vùng này: tên chủ phòng</span><span>TikTok che vùng này: bình luận của người xem</span></div>
+  <div id="demoTag">Chạy thử với người xem ảo</div>
+</div></main>
+<button id="gear" aria-label="Mở bảng điều khiển">Điều khiển</button>
+<aside id="panel"></aside>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

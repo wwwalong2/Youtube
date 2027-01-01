@@ -1,0 +1,4 @@
+*.bat text eol=crlf
+*.sh text eol=lf
+Tu-Quoc-Tranh-Hung.html linguist-generated
+public/vendor/* linguist-vendored

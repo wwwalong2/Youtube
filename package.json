@@ -1,0 +1,24 @@
+{
+  "name": "tu-quoc-tranh-hung",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Game xây dựng đế chế tương tác với người xem TikTok LIVE",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/*.test.js",
+    "balance": "node scripts/balance.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "tiktok-live-connector": "2.7.0",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-semi-condensed": "^5.0.0",
+    "@fontsource/dela-gothic-one": "^5.0.0",
+    "esbuild": "^0.28.2",
+    "three": "0.188.0"
+  }
+}
