@@ -19,7 +19,7 @@ GOLD, CYAN, RED, WHITE = (120, 200, 255), (255, 225, 130), (60, 50, 255), (255, 
 def shots():
     s = []
     def add(t, img, z=(1.04, 1.12), c=((.5, .5), (.5, .5)), par=26, fx=(), cut=.5): s.append(dict(t=t, img=img, z=z, c=c, par=par, fx=fx, cut=cut))
-    def clip(t, name, r=(0, 1), fx=(), cut=.35): s.append(dict(t=t, img=name, clip=r, z=(1, 1), c=((.5, .5), (.5, .5)), par=0, fx=fx, cut=cut))   # r: phần đầu-cuối đoạn trailer
+    def clip(t, name, r=(0, 1), fx=(), cut=.35, z=None, c=(.5, .5)): s.append(dict(t=t, img=name, clip=r, z=z or (1, 1), c=(c, c), par=0, fx=fx, cut=cut))   # r: phần đầu-cuối đoạn trailer
     w4 = [st("f4")+next((w[0] for w in LN["f4"]["words"] if w[2].lower().startswith(k)), d) for k, d in (("đưa", 1.3), ("đứa", 2.3), ("không", 3.9))]
     h2, b2, b3, b4, c3, f2, g1, g2, sw = st("h2"), st("b2"), st("b3"), st("b4"), st("c3"), st("f2"), st("g1"), st("g2"), CUE["sword"]
     word = lambda i, k, d: st(i)+next((w[0] for w in LN[i]["words"] if w[2].lower().startswith(k)), d)
@@ -78,7 +78,7 @@ def shots():
     clip(g2-.2, "ring2", cut=.4)
     clip(g2+2.1, "light", cut=.4)
     clip(g2+4.0, "tip", cut=.2)
-    add(CUE["touch"]-.3, "tips", (1.02, 1.10), par=16, fx=("tipglow", "mote_w"), cut=.3)
+    clip(CUE["touch"]-.3, "bridge", (.35, 1), ("mote_w",), .3, (1.5, 2.3), (.505, .727))
     add(CUE["hit"], "burst", (1.16, 1.03), par=40, fx=("flash_hit", "ring", "mote_g", "shake0"), cut=.02)
     add(CUE["hit"]+2.1, "dao", (1.03, 1.10), fx=("mote_g", "ring2", "dao"), cut=.6)
     # chia tay
@@ -125,6 +125,7 @@ def clip_at(S, u):
         wa = cv2.remap(A, GX-f0[..., 0]*k, GY-f0[..., 1]*k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); wb = cv2.remap(C, GX-f1[..., 0]*(1-k), GY-f1[..., 1]*(1-k), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); f = cv2.addWeighted(wa, 1-k, wb, k, 0)
         if S["img"] in TRAILER:
             for y0, y1, x0, x1 in ((40, 140, 1660, 1867), (937, 1060, 1650, 1900)): f[y0:y1, x0:x1] = A[y0:y1, x0:x1]   # logo đứng yên
+    if S["z"][1] > 1: z = S["z"][0]+(S["z"][1]-S["z"][0])*smooth(u); cx, cy = S["c"][0]; f = cv2.warpAffine(f, np.float32([[z, 0, W*(.5-cx*z)], [0, z, H*(.47-cy*z)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
     g = np.exp(-((np.arange(H)-988)/62.)**2)[:, None, None]*.42; return f.astype(np.float32)*(1-g*CH_X)
 CH_X = np.exp(-((np.arange(W)-W/2)/470.)**4).astype(np.float32)[None, :, None]
 def _noise(seed, w, h, oct=5):
