@@ -19,7 +19,7 @@ Còn bạn, "một chút còn thiếu" của bạn là gì? Viết dưới phầ
 1:49 Hai tâm cảnh gặp nhau
 2:21 Rút kiếm
 2:38 Nhập đạo
-3:00 Chia tay
+3:01 Chia tay
 
 Phim ngắn phi thương mại do người hâm mộ thực hiện, phỏng theo một phân đoạn trong tiểu thuyết Mục Thần Ký (牧神记) của tác giả Trạch Trư. Lời thoại được chuyển thể, không trích nguyên văn. Cảnh gốc trích từ hoạt hình Mục Thần Ký và ảnh thiết kế nhân vật © Bilibili và các chủ sở hữu, có ghi nguồn trên hình; trích lại từ các clip TikTok @huamoc_0, @thanhicongzi, @shenthanhii. Các cảnh bổ sung và giọng đọc tạo bằng AI; nhạc và hiệu ứng âm thanh tự tổng hợp.
 

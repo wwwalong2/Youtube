@@ -27,7 +27,7 @@ def shots():
     clip(0, "rain", cut=.8)
     clip(st("h1")+2.75, "face", (.15, 1))
     clip(h2-.35, "chief", (0, .8))
-    add(h2+2.6, "chief_dark", (1.03, 1.12), fx=("dust",))
+    add(h2+2.6, "chief_dark", (1.5, 1.62), ((.5, .33), (.5, .31)), fx=("dust",))
     add(CUE["title"]-.05, "title_bg", (1.02, 1.10), fx=("fog", "ember", "title"), cut=.12)
     # lầu thành
     clip(st("a1")-.6, "fort", cut=.9)
@@ -35,7 +35,7 @@ def shots():
     clip(st("a2")-.3, "army")
     # trưởng thôn ngưng tụ tay chân, đứng dậy khỏi xe
     add(st("b1")-.4, "chief_float", (1.02, 1.10), fx=("fog", "dust"))
-    add(st("b1")+4.3, "chief_float", (1.42, 1.58), ((.5, .34), (.5, .32)), 20, ("dust",), .6)
+    add(st("b1")+3.3, "poster_xe", (1.02, 1.14), ((.5, .5), (.5, .44)), 10, ("mote_g",), .7)
     clip(b2-.2, "arm", fx=("mote_g",), cut=.6)
     clip(word("b2", "đôi", 5.0)+.9, "stand", cut=.3)
     # thời trẻ
@@ -80,7 +80,7 @@ def shots():
     clip(g2+4.0, "tip", cut=.2)
     clip(CUE["touch"]-.3, "bridge", (.35, 1), ("mote_w",), .3, (1.5, 2.3), (.505, .727))
     add(CUE["hit"], "burst", (1.16, 1.03), par=40, fx=("flash_hit", "ring", "mote_g", "shake0"), cut=.02)
-    add(CUE["hit"]+2.1, "dao", (1.03, 1.10), fx=("mote_g", "ring2", "dao"), cut=.6)
+    add(CUE["hit"]+1.75, "dao", (1.03, 1.10), fx=("mote_g", "ring2", "dao"), cut=.6)
     # chia tay
     add(st("i1")-.5, "bow", (1.03, 1.10), fx=("fog", "mote_g"), cut=.9)
     add(st("i2")-.35, "chief_smile", (1.03, 1.10), par=18, fx=("mote_g",))
@@ -260,7 +260,7 @@ def chunks(l):                                                       # cắt câ
 def sub_layer(tx, who):
     fo = font("BeVietnamPro-SemiBold.ttf", 50); d = ImageDraw.Draw(Image.new("L", (8, 8))); ls = [tx]
     if d.textlength(tx, font=fo) > W*.78:
-        w = tx.split(); best = min(range(1, len(w)), key=lambda i: abs(d.textlength(" ".join(w[:i]), font=fo)-d.textlength(" ".join(w[i:]), font=fo))); ls = [" ".join(w[:best]), " ".join(w[best:])]
+        w = tx.split(); best = min(range(1, len(w)), key=lambda i: abs(d.textlength(" ".join(w[:i]), font=fo)-d.textlength(" ".join(w[i:]), font=fo))-(520 if w[i-1][-1] in ",.:!?" else 600 if w[i] == "giống" else 0)); ls = [" ".join(w[:best]), " ".join(w[best:])]
     return text_layer([(W//2, 988-(len(ls)-1-i)*66, "mm", s, fo, NAMECOL[who], 3) for i, s in enumerate(ls)], 9)
 SUBS = []
 for l in TL["lines"]:
@@ -273,8 +273,8 @@ def special(k):
     if k == "name_pre": return text_layer([(150, 742, "ls", "Giang Bạch Khuê", C(96), (165, 222, 255), 2), (156, 806, "ls", "Duyên Khang quốc sư", Be(36), (255, 255, 255), 2)], 14)
     if k == "name_young": return text_layer([(150, 742, "ls", "Tô Mặc Già", C(96), (255, 200, 150), 2), (156, 806, "ls", "Kiếm Thần, thời trẻ", Be(36), (255, 255, 255), 2)], 14)
     if k == "name_chief": return text_layer([(150, 742, "ls", "Tô Mặc Già", C(96), (255, 220, 140), 2), (156, 806, "ls", "Trưởng thôn Tàn Lão Thôn", Be(36), (255, 255, 255), 2)], 14)
-    if k == "dao": return text_layer([(W//2, 470, "mm", "道", Ma(620), (255, 246, 220), 0)], 42, (90, 190, 255), 1.5)
-    if k == "end": return text_layer([(W//2, 330, "mm", "“Một chút còn thiếu”", C(132), (255, 240, 205), 3), (W//2, 470, "mm", "Viết câu trả lời của bạn dưới phần bình luận", Be(46), (255, 255, 255), 2), (W//2, 690, "mm", "Phim ngắn phi thương mại do người hâm mộ thực hiện  ·  Hình gốc: trailer Mục Thần Ký © Bilibili", Lo(34), (225, 210, 180), 2), (W//2, 742, "mm", "Phỏng theo tiểu thuyết của tác giả Trạch Trư  ·  Lời thoại chuyển thể  ·  Cảnh bổ sung vẽ bằng AI", Lo(34), (225, 210, 180), 2)], 22, (16, 8, 6), 1.8)
+    if k == "dao": return text_layer([(972, 396, "mm", "道", Ma(470), (30, 18, 12), 0)], 34, (255, 232, 170), 1.3)
+    if k == "end": return text_layer([(W//2, 330, "mm", "“Một chút còn thiếu”", C(132), (255, 240, 205), 3), (W//2, 470, "mm", "Viết câu trả lời của bạn dưới phần bình luận", Be(46), (255, 255, 255), 2), (W//2, 690, "mm", "Phim ngắn phi thương mại do người hâm mộ thực hiện  ·  Hình gốc: hoạt hình Mục Thần Ký © Bilibili", Lo(34), (225, 210, 180), 2), (W//2, 742, "mm", "Phỏng theo tiểu thuyết của tác giả Trạch Trư  ·  Lời thoại chuyển thể  ·  Cảnh bổ sung vẽ bằng AI", Lo(34), (225, 210, 180), 2)], 22, (16, 8, 6), 1.8)
 fade = lambda t, a, b, i=.5, o=.5: smooth((t-a)/i)*smooth((b-t)/o)
 
 @functools.lru_cache(1)
@@ -291,7 +291,7 @@ def frame(n):
     if flash > .01: f = f+(FLASH-f)*min(1, flash)
     k = smooth((t-S["t"]+S["cut"]/2)/S["cut"]) if i else 1.; al = {}                     # nhãn nguồn: trailer ở góc trái, hai video kia ở góc phải
     for q, w in ((S, k), (SH[i-1] if i else S, 1-k)):
-        if "clip" in q: o_ = 0 if q["img"] in TRAILER else 1; al[o_] = al.get(o_, 0)+w
+        if "clip" in q or q["img"].startswith("poster"): o_ = 0 if q["img"] in TRAILER else 1; al[o_] = al.get(o_, 0)+w
     for o_, w in al.items(): credit(f, w, o_)
     T = CUE["title"]; a = fade(t, T, st("a1")-.9, .35, .6)
     if "title" in S["fx"] or a > 0: blend(f, special("title"), a) if a > .003 else None
@@ -299,7 +299,7 @@ def frame(n):
         for s in SH:
             if nm in s["fx"]: a = fade(t, s["t"]+.45, min(s["end"]-.15, s["t"]+5.2), .5, .5); blend(f, special(nm), a) if a > .003 else None
     for s in SH:
-        if "dao" in s["fx"]: a = fade(t, s["t"]+.25, s["end"]-.5, 1., .7)*.92; blend(f, special("dao"), a) if a > .003 else None
+        if "dao" in s["fx"]: a = fade(t, s["t"]+.35, s["end"]-.35, .8, .6)*.94; blend(f, special("dao"), a) if a > .003 else None
     a = smooth((t-CUE["outro"]+.1)/.8); blend(f, special("end"), a) if a > .003 else None
     for a0, b0, tx, who in SUBS:
         if a0 <= t <= b0: blend(f, sub_layer(tx, who), fade(t, a0, b0, .14, .14))
