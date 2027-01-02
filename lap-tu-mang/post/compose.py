@@ -23,7 +23,7 @@ def grade(f):
     fade = 1.0 if f < TL.END - 9 else 1 - ((f - TL.END + 10) / 10) ** 1.5
     return np.clip(a * 255 * VIG * fade + GRAIN[f % 6], 0, 255).astype("u1").tobytes()
 def main():
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(TL.FPS), "-i", "-", "-i", str(ROOT / "audio/mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", CRF, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "224k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=14", "-ar", "48000", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(TL.FPS), "-i", "-", "-i", str(ROOT / "audio/mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", CRF, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "224k", "-af", "loudnorm=I=-16:TP=-2:LRA=14,alimiter=limit=0.75:level=false", "-ar", "48000", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     miss, last = 0, bytes(W * H * 3)
     with ThreadPoolExecutor(4) as ex:
         for i in range(0, TL.END, 16):
