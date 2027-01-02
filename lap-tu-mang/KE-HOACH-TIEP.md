@@ -2,6 +2,8 @@
 
 Trạng thái: **tạm dừng**, chờ chủ kênh báo làm tiếp. Mới nhận phần chữ dưới đây, chưa nhận hình sơ đồ.
 
+Chi tiết đấu nối từng tủ (Access Control, rack nhánh, tủ điện ELV) nằm ở [DAU-NOI-3-TU.md](DAU-NOI-3-TU.md).
+
 ## Yêu cầu (nguyên văn)
 
 Sơ đồ nguyên lý mô phỏng kiến trúc chuẩn của một tủ tích hợp Điện, Network, Wi-Fi, CCTV và Access Control theo đúng thứ tự bố trí từ trên xuống dưới (đỉnh tủ là khối WAN/Core, đáy tủ là khối nguồn và ắc quy UPS). Có thể lọc từng hệ thống bằng các nút phía trên hoặc chạm vào từng khối thiết bị để xem chi tiết cáp, chuẩn nguồn và lưu ý thi công.
