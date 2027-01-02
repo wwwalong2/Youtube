@@ -1,0 +1,35 @@
+"""Hậu kỳ: khung hình Blender -> video dọc 1080x1920, 24 khung/giây (chỉnh màu, hào quang đèn LED, tối góc, hạt phim, ghép tiếng).
+compose.py <thư mục khung> <video ra> [crf] [--every N]   (--every: khung nháp render cách N khung)"""
+import sys, subprocess, pathlib, numpy as np
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image, ImageFilter
+ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "blender")); import timeline as TL
+A = [a for a in sys.argv[1:] if not a.startswith("--")]; EV = int(sys.argv[sys.argv.index("--every") + 1]) if "--every" in sys.argv else 1
+if EV > 1: A.remove(str(EV))
+SRC, OUT, CRF = pathlib.Path(A[0]), A[1], A[2] if len(A) > 2 else "17"; W, H = 1080, 1920
+yy, xx = np.mgrid[0:H, 0:W].astype("f4"); VIG = (1 - .34 * np.clip(np.hypot((xx - W / 2) / (W * .72), (yy - H / 2) / (H * .60)) - .45, 0, 1) ** 1.4)[..., None]
+rng = np.random.default_rng(1); GRAIN = [rng.normal(0, 1.5, (H, W, 1)).astype("f4") for _ in range(6)]
+GLOW = {"4_data": .55, "5_dong": .60, "3b_den": .55, "3a_ups": .45}
+def grade(f):
+    fp = SRC / f"{f // EV * EV:05d}.png"; name = next(n for n, a, b in TL.SHOTS if a <= f < b)
+    if not fp.exists(): return None
+    im = Image.open(fp).convert("RGB"); lo = np.asarray(im.resize((270, 480), Image.BILINEAR), "f4") / 255
+    a = np.asarray(im.resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.8, 60, 2)), "f4") / 255
+    # hào quang: chỉ lấy phần màu rực và sáng (đèn LED, mũi tên), bỏ mảng trắng của đèn trần
+    mx, mn = lo.max(2, keepdims=True), lo.min(2, keepdims=True); hot = lo * np.clip((mx - .62) / .3, 0, 1) * np.clip((mx - mn - .14) / .25, 0, 1); hi = Image.fromarray((np.clip(hot, 0, 1) * 255).astype("u1"))
+    bl = sum(np.asarray(hi.filter(ImageFilter.GaussianBlur(r)).resize((W, H), Image.BILINEAR), "f4") / 255 * w for r, w in ((3, .9), (9, .9), (24, .8)))
+    a = np.clip((a - .016) / .984, 0, 1); lum = a @ np.array([.2126, .7152, .0722], "f4"); a = lum[..., None] + (a - lum[..., None]) * 1.20; a = np.clip(a, 0, 1)
+    s = a * a * (3 - 2 * a); a = a * .55 + s * .45; a = a * 1.06; a = 1 - (1 - np.clip(a, 0, 1)) * (1 - np.clip(bl * GLOW.get(name, .25), 0, 1))
+    fade = 1.0 if f < TL.END - 9 else 1 - ((f - TL.END + 10) / 10) ** 1.5
+    return np.clip(a * 255 * VIG * fade + GRAIN[f % 6], 0, 255).astype("u1").tobytes()
+def main():
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(TL.FPS), "-i", "-", "-i", str(ROOT / "audio/mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", CRF, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "224k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=14", "-ar", "48000", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
+    miss, last = 0, bytes(W * H * 3)
+    with ThreadPoolExecutor(4) as ex:
+        for i in range(0, TL.END, 16):
+            for b in ex.map(grade, range(i, min(TL.END, i + 16))):
+                if b is None: miss += 1
+                else: last = b
+                p.stdin.write(last)
+    p.stdin.close(); print("Xong", OUT, "| thiếu khung:", miss, "| mã ffmpeg:", p.wait())
+if __name__ == "__main__": main()
